@@ -5876,6 +5876,19 @@ section#herramientas .tools-grid>.tool[data-xc-category="calculos"] .tool-icon{b
 @media(max-width:850px){#recursos .resources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#recursos .resource:last-child{grid-column:1/-1;max-width:calc(50% - 9px);width:100%;justify-self:center}}
 @media(max-width:600px){#recursos,#academy{padding:58px 0!important}#recursos .section-title,#academy .section-title{font-size:35px!important}#recursos .section-description,#academy .section-description{font-size:14px}#recursos .resources-grid{grid-template-columns:1fr;gap:13px}#recursos .resource:last-child{grid-column:auto;max-width:none}#recursos .resource{min-height:0;padding:21px!important}#academy .container{padding:30px 18px;border-radius:18px}#academy .xc-academy-topics{gap:7px}}
 @media(prefers-reduced-motion:reduce){#recursos .resource{transition:none}#recursos .resource:hover{transform:none}}
+
+/* XineCom resource catalogue responsive layout */
+@media (max-width: 900px) {
+  .xc-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xc-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .xc-library-heading { padding: 22px 18px; }
+  .xc-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .xc-category-card { min-height: 150px; padding: 15px; }
+  .xc-resource-grid { grid-template-columns: 1fr; gap: 11px; }
+  .xc-resource-card { min-height: 0; }
+}
 </style>
 
 <script id="XINECOM_TOOL_FUNCTIONS_PATCH">
