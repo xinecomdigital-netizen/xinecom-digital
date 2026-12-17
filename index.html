@@ -3825,6 +3825,10 @@ body footer{
   body nav .nav-container > .xc-social-links a { width:24px !important; }
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="/assets/xinecom-favicon.svg"><meta name="theme-color" content="#080d13">
+<style id="xc-refresh-dec2026">
+.xc-extra-tools{padding:72px 0;background:linear-gradient(180deg,#080d13,#0b1118);color:#eef5f2}.xc-extra-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}.xc-extra-card{min-width:0;padding:20px;border:1px solid rgba(57,255,136,.22);border-radius:18px;background:linear-gradient(145deg,#121d24,#080e14)}.xc-extra-tag{display:inline-block;color:#39ff88;font-size:10px;letter-spacing:.13em;font-weight:800;margin-bottom:10px}.xc-extra-card h3{font-size:18px;margin:0 0 9px}.xc-extra-card p{font-size:13px;line-height:1.5;color:#b3c0bb;min-height:58px}.xc-extra-card label{display:block;font-size:12px;margin:8px 0 4px;color:#d5e1dc}.xc-extra-card input,.xc-extra-card select{width:100%;min-height:40px;border:1px solid rgba(57,255,136,.25);border-radius:9px;background:#080e14;color:#fff;padding:8px}.xc-extra-card button{margin-top:10px;cursor:pointer}.xc-extra-card output{display:block;min-height:34px;padding-top:9px;color:#8dffbd;font-size:12px;line-height:1.5}.xc-app-card{border-color:rgba(57,255,136,.5);background:radial-gradient(circle at 90% 5%,rgba(57,255,136,.13),transparent 42%),#0b1518}.xc-app-status{display:inline-block;margin-top:10px;color:#39ff88;font-size:10px;letter-spacing:.08em}.xc-contact-float{position:fixed;z-index:9998;right:22px;bottom:22px;padding:13px 19px;border:1px solid #39ff88;border-radius:999px;background:#0b1516;color:#39ff88;text-decoration:none;font-weight:800;box-shadow:0 8px 28px #0008,0 0 18px #39ff8826}.xc-contact-float:hover{transform:translateY(-2px)}@media(max-width:1050px){.xc-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.xc-extra-grid{grid-template-columns:1fr}.xc-extra-tools{padding:48px 0}.xc-extra-card p{min-height:0}.xc-contact-float{right:14px;bottom:14px;padding:11px 15px;font-size:13px}}
+</style>
 </head>
 <body>
 <div aria-hidden="true" class="xc-global-tech"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
@@ -4318,6 +4322,12 @@ body footer{
 <!-- ======================================================
        RECURSOS DIGITALES
        ====================================================== -->
+<section class="xc-extra-tools" id="utilidades-xinecom"><div class="container"><div class="eyebrow">XINECOM LAB · UTILIDADES</div><h2 class="section-title">Herramientas útiles para tu <span class="green">día a día.</span></h2><p class="section-description">Pequeñas utilidades para resolver tareas frecuentes, sin instalar programas.</p><div class="xc-extra-grid">
+<article class="xc-extra-card"><span class="xc-extra-tag">REDES</span><h3>Calculadora de subredes IP</h3><p>Calcula red, máscara, broadcast y rango de hosts IPv4.</p><label for="xc-ip">Dirección IP</label><input id="xc-ip" value="192.168.1.10"><label for="xc-cidr">Prefijo CIDR</label><select id="xc-cidr"><option>24</option><option>16</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>8</option></select><button class="btn" type="button" onclick="xcSubnet()">Calcular</button><output id="xc-ip-out"></output></article>
+<article class="xc-extra-card"><span class="xc-extra-tag">TRANSFERENCIAS</span><h3>Tiempo de transferencia</h3><p>Estima cuánto tardará en transferirse un archivo.</p><label for="xc-gb">Tamaño (GB)</label><input id="xc-gb" type="number" min="0" step=".1" value="1"><label for="xc-mbps">Velocidad (Mbps)</label><input id="xc-mbps" type="number" min=".1" step=".1" value="100"><button class="btn" type="button" onclick="xcTransfer()">Calcular</button><output id="xc-transfer-out"></output></article>
+<article class="xc-extra-card"><span class="xc-extra-tag">ALMACENAMIENTO</span><h3>Conversor de almacenamiento</h3><p>Convierte entre KB, MB, GB y TB usando unidades decimales.</p><label for="xc-store">Cantidad</label><input id="xc-store" type="number" min="0" value="1024"><label for="xc-unit">Unidad</label><select id="xc-unit"><option>KB</option><option>MB</option><option>GB</option><option>TB</option></select><button class="btn" type="button" onclick="xcStorage()">Convertir</button><output id="xc-store-out"></output></article>
+<article class="xc-extra-card xc-app-card"><span class="xc-extra-tag">EN DESARROLLO</span><h3>📱 XineCom App</h3><p>Tus herramientas y recursos digitales en un solo lugar. Estamos preparando una experiencia para Android y Web.</p><strong class="xc-app-status">PRÓXIMAMENTE · ANDROID Y WEB</strong></article>
+</div></div></section>
 <section id="recursos"><div aria-hidden="true" class="xc34-section-art"><svg preserveaspectratio="xMidYMid meet" viewbox="0 0 560 240">
 <path d="M0 92H105L138 60H220L260 106H345L375 78H455L490 120H560"></path>
 <path d="M75 200H180L220 170H298L328 198H410L455 155H560"></path>
@@ -5608,6 +5618,14 @@ document.addEventListener('click', function(event){
 }
 </style>\n
 
+<a class="xc-contact-float" href="#contacto" aria-label="Ir al formulario de contacto">✉ Contacto</a>
+<script id="xc-refresh-tools-js">
+function xcIPnum(ip){let a=ip.trim().split(".");if(a.length!==4||a.some(v=>!/^\d{1,3}$/.test(v)||+v>255))return null;return a.reduce((n,v)=>(n*256+ +v)>>>0,0)>>>0}
+function xcIPstr(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".")}
+function xcSubnet(){let n=xcIPnum(document.getElementById("xc-ip").value),c=+document.getElementById("xc-cidr").value,o=document.getElementById("xc-ip-out");if(n===null){o.textContent="Ingresa una dirección IPv4 válida.";return}let m=c===0?0:(0xffffffff<<(32-c))>>>0,r=(n&m)>>>0,b=(r|(~m>>>0))>>>0,t=2**(32-c);o.textContent="Red: "+xcIPstr(r)+"/"+c+" · Máscara: "+xcIPstr(m)+" · Broadcast: "+xcIPstr(b)+" · Hosts utilizables: "+(c<=30?Math.max(0,t-2):t)}
+function xcTransfer(){let g=+document.getElementById("xc-gb").value,m=+document.getElementById("xc-mbps").value,o=document.getElementById("xc-transfer-out");if(!(g>=0&&m>0)){o.textContent="Revisa los valores ingresados.";return}let t=g*8e9/(m*1e6),h=Math.floor(t/3600),min=Math.floor(t%3600/60),sec=Math.ceil(t%60);o.textContent="Tiempo aproximado: "+(h?h+" h ":"")+(min?min+" min ":"")+sec+" s. No considera pérdidas ni variaciones de red."}
+function xcStorage(){let v=+document.getElementById("xc-store").value,u=document.getElementById("xc-unit").value,o=document.getElementById("xc-store-out");if(!(v>=0)){o.textContent="Ingresa una cantidad válida.";return}let b=v*({KB:1e3,MB:1e6,GB:1e9,TB:1e12}[u]);o.textContent="Equivale a "+(b/1e3).toLocaleString("es-CL",{maximumFractionDigits:2})+" KB · "+(b/1e6).toLocaleString("es-CL",{maximumFractionDigits:2})+" MB · "+(b/1e9).toLocaleString("es-CL",{maximumFractionDigits:3})+" GB · "+(b/1e12).toLocaleString("es-CL",{maximumFractionDigits:4})+" TB"}
+</script>
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 })();
 <script id="xc-carousel-script">
