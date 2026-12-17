@@ -5967,3 +5967,73 @@ window.xcStorage=function(){
 };
 })();
 </script>
+<!-- XineCom: gestión de preferencias de privacidad -->
+<div id="xc-cookie-banner" role="dialog" aria-modal="true" aria-labelledby="xc-cookie-title" hidden>
+  <h2 id="xc-cookie-title">Tu privacidad importa</h2>
+  <p>Utilizamos almacenamiento necesario para el funcionamiento del sitio. Si lo autorizas, también podremos activar medición de visitas y publicidad. Puedes aceptar, rechazar o configurar estas opciones.</p>
+  <div class="xc-cookie-actions">
+    <button type="button" id="xc-cookie-reject">Rechazar opcionales</button>
+    <button type="button" id="xc-cookie-customize">Configurar</button>
+    <button type="button" class="xc-cookie-accept" id="xc-cookie-accept">Aceptar todas</button>
+  </div>
+  <p><a href="/privacidad.html">Leer la Política de Privacidad</a></p>
+</div>
+<div id="xc-cookie-settings" role="dialog" aria-modal="true" aria-labelledby="xc-cookie-settings-title" hidden>
+  <h2 id="xc-cookie-settings-title">Preferencias de privacidad</h2>
+  <p>Las opciones son voluntarias. Puedes cambiar tu decisión cuando quieras desde «Configurar cookies» al pie del sitio.</p>
+  <label><input type="checkbox" checked disabled> Almacenamiento necesario (siempre activo)</label>
+  <label><input type="checkbox" id="xc-cookie-analytics"> Medición y estadísticas</label>
+  <label><input type="checkbox" id="xc-cookie-ads"> Publicidad</label>
+  <div class="xc-cookie-actions">
+    <button type="button" id="xc-cookie-settings-reject">Rechazar opcionales</button>
+    <button type="button" class="xc-cookie-save" id="xc-cookie-save">Guardar preferencias</button>
+  </div>
+</div>
+<script id="xc-cookie-consent-controller">
+(function(){
+  'use strict';
+  var key='xinecom-consent-v1';
+  var banner=document.getElementById('xc-cookie-banner');
+  var settings=document.getElementById('xc-cookie-settings');
+  var analytics=document.getElementById('xc-cookie-analytics');
+  var ads=document.getElementById('xc-cookie-ads');
+  var manage=document.getElementById('xc-cookie-manage');
+  function apply(value){
+    window.xcConsent={analytics:!!value.analytics,ads:!!value.ads};
+  }
+  function read(){
+    try{
+      var raw=localStorage.getItem(key);
+      if(!raw)return null;
+      var value=JSON.parse(raw);
+      if(!value||value.version!==1||typeof value.analytics!=='boolean'||typeof value.ads!=='boolean')return null;
+      return value;
+    }catch(e){return null;}
+  }
+  function save(analyticsChoice,adsChoice){
+    var value={version:1,analytics:!!analyticsChoice,ads:!!adsChoice,updatedAt:new Date().toISOString()};
+    try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}
+    apply(value);
+    banner.hidden=true;
+    settings.hidden=true;
+  }
+  function openSettings(){
+    var current=read()||{analytics:false,ads:false};
+    analytics.checked=current.analytics;
+    ads.checked=current.ads;
+    banner.hidden=true;
+    settings.hidden=false;
+    var first=settings.querySelector('input:not([disabled])');
+    if(first)first.focus();
+  }
+  var current=read();
+  apply(current||{analytics:false,ads:false});
+  if(!current)banner.hidden=false;
+  document.getElementById('xc-cookie-accept').addEventListener('click',function(){save(true,true);});
+  document.getElementById('xc-cookie-reject').addEventListener('click',function(){save(false,false);});
+  document.getElementById('xc-cookie-customize').addEventListener('click',openSettings);
+  document.getElementById('xc-cookie-save').addEventListener('click',function(){save(analytics.checked,ads.checked);});
+  document.getElementById('xc-cookie-settings-reject').addEventListener('click',function(){save(false,false);});
+  if(manage)manage.addEventListener('click',openSettings);
+})();
+</script>
