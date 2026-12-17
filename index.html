@@ -5877,3 +5877,78 @@ section#herramientas .tools-grid>.tool[data-xc-category="calculos"] .tool-icon{b
 @media(max-width:600px){#recursos,#academy{padding:58px 0!important}#recursos .section-title,#academy .section-title{font-size:35px!important}#recursos .section-description,#academy .section-description{font-size:14px}#recursos .resources-grid{grid-template-columns:1fr;gap:13px}#recursos .resource:last-child{grid-column:auto;max-width:none}#recursos .resource{min-height:0;padding:21px!important}#academy .container{padding:30px 18px;border-radius:18px}#academy .xc-academy-topics{gap:7px}}
 @media(prefers-reduced-motion:reduce){#recursos .resource{transition:none}#recursos .resource:hover{transform:none}}
 </style>
+
+<script id="XINECOM_TOOL_FUNCTIONS_PATCH">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('es-CL',{maximumFractionDigits:2});
+window.xcHomeOpenTool=function(key){if(['speedtest','password','percent','grades'].includes(key)&&typeof window.openXTool==='function')window.openXTool(key);};
+window.xcRecommendRAM=function(){
+ const use=$('xc-ram-use')?.value||'basic',multi=$('xc-ram-multi')?.value||'normal',cur=Number($('xc-ram-current')?.value),device=$('xc-ram-device')?.value||'laptop',out=$('xc-ram-result');if(!out)return;
+ if(!Number.isFinite(cur)||cur<1||cur>1024){out.textContent='Ingresa una cantidad válida de RAM (1 a 1024 GB).';return;}
+ const targets={basic:8,study:16,work:multi==='high'?32:16,gaming:multi==='high'?32:16,creator:32,pro:multi==='high'?64:32},target=targets[use]||16;
+ const notes={basic:'navegación, correo y documentos',study:'estudio, Office y videollamadas',work:'trabajo intensivo y multitarea',gaming:'videojuegos actuales (revisa también GPU y requisitos)',creator:'edición, diseño y desarrollo',pro:'máquinas virtuales y cargas exigentes'};
+ out.textContent='Referencia sugerida: '+target+' GB para '+notes[use]+'. '+(cur>=target?'Tu RAM actual alcanza esta referencia.':'Considera ampliar '+fmt(target-cur)+' GB para llegar a '+target+' GB.')+' '+(device==='laptop'?'En notebooks verifica si la memoria es ampliable o está soldada.':'En PC revisa ranuras, tipo de memoria y capacidad máxima de la placa madre.');
+};
+window.xcTextAnalyze=function(){
+ const t=$('xc-text-input')?.value||'',out=$('xc-text-out');if(!out)return;
+ const trim=t.trim(),words=trim?trim.split(/\s+/u):[],lines=t?t.split(/\r\n|\r|\n/).length:0,paras=trim?trim.split(/\n\s*\n/u).filter(x=>x.trim()).length:0;
+ out.textContent='Palabras: '+words.length+' · Caracteres: '+[...t].length+' · Sin espacios: '+t.replace(/\s/gu,'').length+' · Líneas: '+lines+' · Párrafos: '+paras+' · Lectura estimada: '+(words.length?Math.max(1,Math.ceil(words.length/200)):0)+' min.';
+};
+window.xcJsonFormat=function(compact){
+ const input=$('xc-json-input'),out=$('xc-json-out');if(!input||!out)return;
+ try{input.value=JSON.stringify(JSON.parse(input.value),null,compact?0:2);out.textContent=compact?'JSON válido y compactado.':'JSON válido y formateado.';}
+ catch(e){out.textContent='JSON no válido: '+e.message;}
+};
+window.xcCopy=async function(id){
+ const el=$(id);if(!el)return;const value=('value'in el)?el.value:el.textContent;
+ if(!value){const o=$('xc-json-out');if(o)o.textContent='No hay contenido para copiar.';return;}
+ try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const a=document.createElement('textarea');a.value=value;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error();}
+ const feedback=id==='xc-hash-out'?'xc-hash-out':id==='xc-b64-out'?'xc-b64-out':'xc-json-out';if($(feedback))$(feedback).textContent='Contenido copiado.';
+ }catch(e){const o=$('xc-json-out');if(o)o.textContent='No se pudo copiar automáticamente; selecciona el contenido y cópialo manualmente.';}
+};
+window.xcHash=async function(){
+ const input=$('xc-hash-input'),out=$('xc-hash-out');if(!input||!out)return;if(!input.value){out.textContent='Escribe un texto para calcular su huella.';return;}
+ if(!window.crypto?.subtle||!window.TextEncoder){out.textContent='Web Crypto no está disponible. Abre el sitio mediante HTTPS.';return;}
+ try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value));out.textContent=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');}
+ catch(e){out.textContent='No se pudo calcular el hash en este navegador.';}
+};
+function ipInt(s){const p=s.trim().split('.');if(p.length!==4||p.some(x=>!/^(0|[1-9]\d{0,2})$/.test(x)||+x>255))return null;return p.reduce((n,x)=>n*256+ +x,0)>>>0;}
+function ipStr(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function netInfo(ip,p){const mask=p===0?0:(0xffffffff<<(32-p))>>>0,network=(ip&mask)>>>0,broadcast=(network|(~mask>>>0))>>>0,count=2**(32-p);return{mask:ipStr(mask),network:ipStr(network),broadcast:ipStr(broadcast),hosts:p>=31?count:Math.max(0,count-2),first:ipStr(p>=31?network:(network+1)>>>0),last:ipStr(p>=31?broadcast:(broadcast-1)>>>0)};}
+function showSubnet(ipId,prefixId,outId,compact){
+ const ip=ipInt($(ipId)?.value||''),p=Number($(prefixId)?.value),out=$(outId);if(!out)return;
+ if(ip===null||!Number.isInteger(p)||p<0||p>32){out.textContent='Ingresa una dirección IPv4 válida y un prefijo entre 0 y 32.';return;}
+ const n=netInfo(ip,p);out.textContent=compact?'Red: '+n.network+'/'+p+' · Máscara: '+n.mask+' · Broadcast: '+n.broadcast+' · Hosts: '+fmt(n.hosts)+' · Rango: '+n.first+' – '+n.last:'Dirección de red: '+n.network+'/'+p+'\nMáscara: '+n.mask+'\nBroadcast: '+n.broadcast+'\nHosts utilizables: '+fmt(n.hosts)+'\nRango: '+n.first+' – '+n.last;
+}
+window.xcSubnet=()=>showSubnet('xc-ip-address','xc-ip-cidr','xc-ip-out',false);
+window.xcExtraSubnet=()=>showSubnet('xc-ip','xc-cidr','xc-extra-ip-out',true);
+window.xcConvertImage=async function(){
+ const file=$('xc-image-file')?.files?.[0],format=$('xc-image-format')?.value||'image/png',raw=$('xc-image-width')?.value,out=$('xc-image-out');if(!out)return;
+ if(!file){out.textContent='Selecciona una imagen primero.';return;}if(!/^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)){out.textContent='Formato de imagen no compatible.';return;}if(file.size>25*1024*1024){out.textContent='La imagen supera el límite recomendado de 25 MB.';return;}
+ const max=raw===''?null:Number(raw);if(max!==null&&(!Number.isInteger(max)||max<1||max>8000)){out.textContent='El ancho debe estar entre 1 y 8000 píxeles.';return;}
+ out.textContent='Procesando imagen…';const source=URL.createObjectURL(file),img=new Image();
+ try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(Error('No se pudo leer la imagen.'));img.src=source;});
+ const scale=max&&img.naturalWidth>max?max/img.naturalWidth:1,c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ const ctx=c.getContext('2d');if(!ctx)throw Error('No se pudo preparar el conversor.');if(format==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}ctx.drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(resolve=>c.toBlob(resolve,format,.92));if(!blob)throw Error('El navegador no pudo generar ese formato.');
+ const url=URL.createObjectURL(blob),a=document.createElement('a'),ext=format==='image/jpeg'?'jpg':format.split('/')[1];a.href=url;a.download=(file.name.replace(/\.[^.]+$/,'')||'imagen')+'-xinecom.'+ext;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);out.textContent='Imagen convertida: '+c.width+' × '+c.height+' px.';
+ }catch(e){out.textContent=e.message||'No se pudo convertir la imagen.';}finally{URL.revokeObjectURL(source);}
+};
+window.xcBase64=function(decode){
+ const input=$('xc-b64-input'),out=$('xc-b64-out');if(!input||!out)return;
+ try{if(decode){const bin=atob(input.value.replace(/\s/g,'')),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));out.textContent=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+ else{const bytes=new TextEncoder().encode(input.value);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));out.textContent=btoa(bin);}}
+ catch(e){out.textContent=decode?'Base64 inválido o contenido que no es UTF-8.':'No se pudo codificar el texto.';}
+};
+window.xcTransfer=function(){
+ const gb=Number($('xc-gb')?.value),mbps=Number($('xc-mbps')?.value),out=$('xc-transfer-out');if(!out)return;
+ if(!Number.isFinite(gb)||gb<=0||!Number.isFinite(mbps)||mbps<=0){out.textContent='Ingresa tamaño y velocidad mayores que cero.';return;}
+ const sec=gb*8000/mbps,d=sec<60?fmt(sec)+' segundos':sec<3600?fmt(sec/60)+' minutos':sec<86400?fmt(sec/3600)+' horas':fmt(sec/86400)+' días';out.textContent='Tiempo estimado: '+d+' (sin considerar sobrecarga ni variaciones de red).';
+};
+window.xcStorage=function(){
+ const v=Number($('xc-store')?.value),unit=$('xc-unit')?.value,out=$('xc-store-out');if(!out)return;if(!Number.isFinite(v)||v<0){out.textContent='Ingresa una cantidad válida.';return;}
+ const units=['KB','MB','GB','TB'],i=units.indexOf(unit);if(i<0){out.textContent='Selecciona una unidad válida.';return;}const bytes=v*1000**(i+1);out.textContent=units.map((u,j)=>fmt(bytes/1000**(j+1))+' '+u).join(' · ');
+};
+})();
+</script>
