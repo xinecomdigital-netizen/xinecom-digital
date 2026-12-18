@@ -5524,6 +5524,33 @@ window.xcCreateDocument=function(){const get=id=>document.getElementById(id).val
   display:none!important
 }
 </style>
+
+<script id="xc-extra-detail-button-controller">
+(function(){
+  'use strict';
+  document.querySelectorAll('#servicios .xc-extra-services-panel .xc-detail-toggle').forEach(function(button){
+    if(button.dataset.xcExtraDetailBound==='true')return;
+    button.dataset.xcExtraDetailBound='true';
+    button.addEventListener('click',function(event){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const wrapper=button.closest('.xc-service-details');
+      const content=wrapper&&wrapper.querySelector('.xc-detail-content');
+      if(!content)return;
+      const opening=content.hasAttribute('hidden');
+      if(opening)content.removeAttribute('hidden');
+      else content.setAttribute('hidden','');
+      button.setAttribute('aria-expanded',String(opening));
+      const label=button.querySelector('span:first-child');
+      const symbol=button.querySelector('.xc-detail-symbol');
+      if(label)label.textContent=opening?'Ocultar detalles':'Ver detalles';
+      if(symbol)symbol.textContent=opening?'−':'+';
+      const card=button.closest('.card');
+      if(card)card.classList.toggle('xc-expanded',opening);
+    });
+  });
+})();
+</script>
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 </script>
 
