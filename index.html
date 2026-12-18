@@ -6246,70 +6246,102 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
 </script>
 
 <style id="xc-services-interaction-fix">
-#servicios .xc-service-details{display:block!important;visibility:visible!important;opacity:1!important}
+#servicios .card{position:relative;overflow:visible!important}
+#servicios .xc-service-details{position:relative;display:block!important;visibility:visible!important;opacity:1!important;z-index:4}
+#servicios .xc-service-details .xc-detail-toggle{position:relative;z-index:2}
 #servicios .xc-service-details .xc-detail-content[hidden]{display:none!important}
-#servicios .xc-service-details .xc-detail-content:not([hidden]){display:block!important}
+#servicios .xc-service-details .xc-detail-content:not([hidden]){
+  display:block!important;position:absolute!important;left:0;right:0;bottom:calc(100% + 8px);
+  z-index:20;max-height:190px;overflow:auto;padding:10px!important;margin:0!important;
+  border:1px solid rgba(0,255,136,.5);border-radius:10px;background:#07150d;
+  box-shadow:0 12px 30px rgba(0,0,0,.55);font-size:12px;line-height:1.55
+}
+#servicios .xc-service-details .xc-detail-content p{display:block!important;margin:0!important;min-height:0!important}
+#servicios .card.xc-expanded{z-index:8}
+#servicios .xc-extra-services-panel[hidden]{display:none!important}
+#servicios .xc-extra-services-panel:not([hidden]){display:block!important}
 </style>
 <script id="xc-services-interaction-controller">
 (function(){
   'use strict';
-  const services=document.getElementById('servicios');
-  if(!services)return;
+  if(window.__xcServicesControllerV2)return;
+  window.__xcServicesControllerV2=true;
+
   function openContact(service,message){
-    const form=document.getElementById('contactForm');
     const select=document.getElementById('contactService');
     const textarea=document.getElementById('contactMessage');
     const context=document.getElementById('xc-quote-context');
-    if(select&&service){
-      const option=Array.from(select.options).find(o=>o.value.toLowerCase()===service.toLowerCase()||o.textContent.trim().toLowerCase()===service.toLowerCase());
-      if(option)select.value=option.value;
-      else select.value='Otro';
+    const target=document.getElementById('contacto');
+    const normalized=(service||'Soporte TI').trim().toLowerCase();
+
+    if(select){
+      const option=Array.from(select.options).find(o=>
+        o.value.trim().toLowerCase()===normalized ||
+        o.textContent.trim().toLowerCase()===normalized
+      );
+      select.value=option?option.value:'Otro';
+      select.dispatchEvent(new Event('change',{bubbles:true}));
     }
     if(textarea){
-      const note=message||('Hola, quiero solicitar información sobre: '+(service||'Soporte TI')+'. ');
-      textarea.value=note;
+      textarea.value=message||('Hola, quiero solicitar información sobre: '+(service||'Soporte TI')+'. ');
+      textarea.dispatchEvent(new Event('input',{bubbles:true}));
     }
     if(context){
       context.textContent='Solicitud: '+(service||'Consulta general');
       context.hidden=false;
     }
-    const target=document.getElementById('contacto');
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-    window.setTimeout(()=>{if(textarea)textarea.focus({preventScroll:true});},450);
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      window.setTimeout(function(){
+        const first=document.getElementById('contactName');
+        if(first)first.focus({preventScroll:true});
+      },500);
+    }
   }
-  services.addEventListener('click',function(event){
-    const detail=event.target.closest('.xc-detail-toggle');
-    if(detail&&services.contains(detail)){
-      const content=detail.parentElement?.querySelector('.xc-detail-content');
-      if(content){
-        const open=content.hidden;
-        content.hidden=!open;
-        detail.setAttribute('aria-expanded',String(open));
-        const label=detail.querySelector('span:first-child');
-        if(label)label.textContent=open?'Ocultar detalles':'Ver detalles';
-        const symbol=detail.querySelector('.xc-detail-symbol');
-        if(symbol)symbol.textContent=open?'−':'+';
-        detail.closest('.card')?.classList.toggle('xc-expanded',open);
-      }
+
+  document.addEventListener('click',function(event){
+    const target=event.target;
+    if(!target||typeof target.closest!=='function')return;
+
+    const detail=target.closest('#servicios .xc-detail-toggle');
+    if(detail){
+      event.preventDefault();
+      const wrapper=detail.closest('.xc-service-details');
+      const content=wrapper&&wrapper.querySelector('.xc-detail-content');
+      if(!content)return;
+      const opening=content.hidden;
+      content.hidden=!opening;
+      detail.setAttribute('aria-expanded',String(opening));
+      const label=detail.querySelector('span:first-child');
+      const symbol=detail.querySelector('.xc-detail-symbol');
+      if(label)label.textContent=opening?'Ocultar detalles':'Ver detalles';
+      if(symbol)symbol.textContent=opening?'−':'+';
+      const card=detail.closest('.card');
+      if(card)card.classList.toggle('xc-expanded',opening);
       return;
     }
-    const more=event.target.closest('.xc-extra-services-toggle');
-    if(more&&services.contains(more)){
-      const panel=services.querySelector('.xc-extra-services-panel');
-      if(panel){
-        const open=panel.hidden;
-        panel.hidden=!open;
-        more.setAttribute('aria-expanded',String(open));
-        const symbol=more.querySelector('.xc-extra-services-symbol');
-        if(symbol)symbol.textContent=open?'−':'+';
-      }
+
+    const more=target.closest('#servicios .xc-extra-services-toggle');
+    if(more){
+      event.preventDefault();
+      const panel=document.querySelector('#servicios .xc-extra-services-panel');
+      if(!panel)return;
+      const opening=panel.hidden;
+      panel.hidden=!opening;
+      more.setAttribute('aria-expanded',String(opening));
+      const label=more.querySelector('span:first-child');
+      const symbol=more.querySelector('.xc-extra-services-symbol');
+      if(label)label.textContent=opening?'Ocultar otros servicios':'Ver otros servicios disponibles';
+      if(symbol)symbol.textContent=opening?'−':'+';
       return;
     }
-    const request=event.target.closest('.xc-service-btn,.xc-micro-cta,.xc-business-cta,.xc-issue-grid button');
+
+    const request=target.closest('#servicios .xc-service-btn, #servicios .xc-micro-cta, #servicios .xc-business-cta, #servicios .xc-issue-grid button');
     if(request){
+      event.preventDefault();
       openContact(request.dataset.service||'Soporte TI',request.dataset.message||'');
     }
-  });
+  },true);
 })();
 </script>
 </body>
