@@ -6011,17 +6011,36 @@ window.xcStorage=function(){
   var analytics=document.getElementById('xc-cookie-analytics');
   var ads=document.getElementById('xc-cookie-ads');
   var manage=document.getElementById('xc-cookie-manage');
+  var gaMeasurementId='G-HKY94YD22';
+  var gaLoaded=false;
+  function loadAnalytics(){
+    if(gaLoaded)return;
+    gaLoaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gaMeasurementId);
+    script.onload=function(){
+      gtag('js',new Date());
+      gtag('config',gaMeasurementId);
+    };
+    script.onerror=function(){
+      gaLoaded=false;
+      console.warn('No se pudo cargar Google Analytics 4.');
+    };
+    document.head.appendChild(script);
+  }
   function apply(value){
     var analyticsGranted=!!value.analytics;
     var adsGranted=!!value.ads;
     window.xcConsent={analytics:analyticsGranted,ads:adsGranted};
-    // Sin consentimiento publicitario no se habilitan almacenamiento ni personalización de anuncios.
+    // Consent Mode v2 se actualiza antes de cargar Analytics.
     gtag('consent','update',{
       analytics_storage:analyticsGranted?'granted':'denied',
       ad_storage:adsGranted?'granted':'denied',
       ad_user_data:adsGranted?'granted':'denied',
       ad_personalization:adsGranted?'granted':'denied'
     });
+    if(analyticsGranted)loadAnalytics();
   }
   function read(){
     try{
