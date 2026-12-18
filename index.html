@@ -6177,7 +6177,8 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
       const haystack=normalize(card.textContent);
       // Una búsqueda consulta todo el catálogo, sin quedar limitada por la categoría seleccionada.
       const categoryMatch=!!query||active==='all'||(active==='featured'?featured:active==='favorites'?card.dataset.xcFavorite==='true':category===active);
-      const searchMatch=!query||haystack.includes(query);
+      const terms=query.split(/\\s+/).filter(Boolean);
+      const searchMatch=!query||terms.every(term=>new RegExp('(?:^|[^\\p{L}\\p{N}])'+term.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\const searchMatch=!query||haystack.includes(query);')+'(?:$|[^\\p{L}\\p{N}])','u').test(haystack));
       const show=categoryMatch&&searchMatch;
       card.hidden=!show;
       if(show)visible++;
