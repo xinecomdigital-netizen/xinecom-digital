@@ -6083,12 +6083,17 @@ window.xcStorage=function(){
 <style id="xc-contact-navigation-fixes">
 /* Navegación: conservar Contacto en morado y ocultar la portada fuera de Inicio */
 @media(min-width:1051px){
-  body nav .nav-container{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:clamp(12px,1.25vw,20px)!important}
+  body nav .nav-container{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 20px!important;width:100%!important;max-width:1500px!important;padding:12px clamp(22px,3vw,48px)!important;box-sizing:border-box!important}
   body nav .logo{flex:0 0 auto!important}
-  body nav .xc-social-links{flex:0 0 auto!important;gap:clamp(6px,.65vw,10px)!important}
-  body nav .nav-links{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:flex-end!important;gap:clamp(7px,.7vw,11px)!important}
-  body nav .nav-links>li{flex:0 0 auto!important}
-  body nav .nav-links>li>a{font-size:clamp(11px,.96vw,14px)!important;padding:10px clamp(7px,.62vw,10px)!important;white-space:nowrap!important}
+  body nav .xc-social-links{flex:0 0 auto!important;margin-left:auto!important;gap:clamp(7px,.7vw,11px)!important}
+  body nav .nav-links{display:flex!important;flex:1 0 100%!important;min-width:0!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:clamp(10px,1.2vw,18px)!important;margin:4px 0 0!important}
+  body nav .nav-links>li{flex:0 1 auto!important}
+  body nav .nav-links>li>a{font-size:clamp(12px,.98vw,14px)!important;padding:10px clamp(8px,.8vw,13px)!important;white-space:nowrap!important}
+}
+@media(min-width:1501px){
+  body nav .nav-container{flex-wrap:nowrap!important;gap:clamp(12px,1.25vw,20px)!important;padding-top:10px!important;padding-bottom:10px!important}
+  body nav .xc-social-links{margin-left:0!important}
+  body nav .nav-links{flex:1 1 auto!important;margin:0!important;justify-content:flex-end!important;gap:clamp(8px,.8vw,13px)!important}
 }
 body nav .nav-links>li>a.xc-nav-cta{
   color:#c7b5ff!important;background:transparent!important;border:1px solid #a98aff!important;
