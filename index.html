@@ -6164,22 +6164,27 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
     all:['Todas las herramientas','Explora el catálogo completo de XineCom Tools.']
   };
   let active='featured';
+  function normalize(value){
+    return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('es');
+  }
   function render(){
-    const query=(search?.value||'').trim().toLocaleLowerCase('es');
+    const query=normalize(search?.value||'').trim();
     let visible=0;
     cards.forEach(card=>{
       const category=card.dataset.xcCategory||'';
       const featured=card.dataset.xcFeatured==='true';
-      const haystack=(card.innerText||'').toLocaleLowerCase('es');
-      const categoryMatch=active==='all'||(active==='featured'?featured:active==='favorites'?card.dataset.xcFavorite==='true':category===active);
+      // textContent sigue disponible incluso cuando una tarjeta está oculta.
+      const haystack=normalize(card.textContent);
+      // Una búsqueda consulta todo el catálogo, sin quedar limitada por la categoría seleccionada.
+      const categoryMatch=!!query||active==='all'||(active==='featured'?featured:active==='favorites'?card.dataset.xcFavorite==='true':category===active);
       const searchMatch=!query||haystack.includes(query);
       const show=categoryMatch&&searchMatch;
       card.hidden=!show;
       if(show)visible++;
     });
     const copy=labels[active]||labels.featured;
-    if(title)title.textContent=copy[0];
-    if(description)description.textContent=copy[1];
+    if(title)title.textContent=query?'Resultados de búsqueda':copy[0];
+    if(description)description.textContent=query?'Coincidencias en todas las herramientas disponibles.':copy[1];
     if(count)count.textContent=visible+' '+(visible===1?'herramienta visible':'herramientas visibles');
     if(empty)empty.hidden=visible!==0;
     filters.forEach(button=>{
@@ -6192,7 +6197,11 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
     active=button.dataset.category||'featured';
     render();
   }));
-  search?.addEventListener('input',render);
+  if(search){
+    search.addEventListener('input',render);
+    search.addEventListener('search',render);
+    search.addEventListener('change',render);
+  }
   render();
 })();
 </script>
