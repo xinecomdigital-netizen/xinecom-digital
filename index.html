@@ -6151,6 +6151,7 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
   const empty=section.querySelector('#xc-tools-empty');
   const title=section.querySelector('#xc-tools-view-title');
   const description=section.querySelector('#xc-tools-view-description');
+  const favCount=section.querySelector('#xc-fav-count');
   if(!grid||!filters.length||!cards.length)return;
   const labels={
     featured:['Herramientas destacadas','Una selección de herramientas recomendadas para comenzar.'],
@@ -6163,27 +6164,63 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
     favorites:['Tus herramientas favoritas','Accede rápidamente a las herramientas que guardaste.'],
     all:['Todas las herramientas','Explora el catálogo completo de XineCom Tools.']
   };
+  const storageKey='xinecom-tools-favorites-v1';
+  let favorites=new Set();
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'));
+  }catch(e){}
+  cards.forEach((card,index)=>{
+    const heading=card.querySelector('h3');
+    const key=card.dataset.xcToolId||('tool-'+index+'-'+(heading?.textContent||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+    card.dataset.xcToolId=key;
+    let button=card.querySelector('.xc-fav-btn');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';
+      button.className='xc-fav-btn';
+      button.innerHTML='☆';
+      button.setAttribute('aria-label','Agregar a favoritos');
+      button.title='Agregar a favoritos';
+      card.appendChild(button);
+    }
+    button.dataset.favoriteTool=key;
+    button.addEventListener('click',()=>{
+      if(favorites.has(key))favorites.delete(key);else favorites.add(key);
+      try{localStorage.setItem(storageKey,JSON.stringify(Array.from(favorites)));}catch(e){}
+      render();
+    });
+  });
   let active='featured';
   function normalize(value){
     return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
   }
   function render(){
     const query=normalize(search?.value||'').trim();
+    const terms=query.split(/\s+/).filter(Boolean);
     let visible=0;
     cards.forEach(card=>{
       const category=card.dataset.xcCategory||'';
       const featured=card.dataset.xcFeatured==='true';
-      // textContent sigue disponible incluso cuando una tarjeta está oculta.
+      const key=card.dataset.xcToolId;
       const haystack=normalize(card.textContent);
-      // Una búsqueda consulta todo el catálogo, sin quedar limitada por la categoría seleccionada.
-      const categoryMatch=!!query||active==='all'||(active==='featured'?featured:active==='favorites'?card.dataset.xcFavorite==='true':category===active);
-      const terms=query.split(/\s+/).filter(Boolean);
+      const categoryMatch=!!query||active==='all'||(active==='featured'?featured:active==='favorites'?favorites.has(key):category===active);
       const words=haystack.split(/[^a-z0-9]+/i).filter(Boolean);
       const searchMatch=!query||terms.every(term=>words.includes(term));
       const show=categoryMatch&&searchMatch;
       card.hidden=!show;
+      const button=card.querySelector('.xc-fav-btn');
+      if(button){
+        const selected=favorites.has(key);
+        button.classList.toggle('is-favorite',selected);
+        button.textContent=selected?'★':'☆';
+        button.setAttribute('aria-pressed',String(selected));
+        button.setAttribute('aria-label',selected?'Quitar de favoritos':'Agregar a favoritos');
+        button.title=selected?'Quitar de favoritos':'Agregar a favoritos';
+      }
       if(show)visible++;
     });
+    if(favCount)favCount.textContent=String(favorites.size);
     const copy=labels[active]||labels.featured;
     if(title)title.textContent=query?'Resultados de búsqueda':copy[0];
     if(description)description.textContent=query?'Coincidencias en todas las herramientas disponibles.':copy[1];
