@@ -6137,5 +6137,64 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
   document.addEventListener('keydown',function(event){if(event.key==='Escape')setOpen(false);});
 })();
 </script>
+
+<script id="xc-tools-filter-controller">
+(function(){
+  'use strict';
+  const section=document.getElementById('herramientas');
+  if(!section)return;
+  const grid=section.querySelector('.tools-grid');
+  const cards=Array.from(grid?.querySelectorAll('.tool')||[]);
+  const filters=Array.from(section.querySelectorAll('.xc-tools-categories .xc-cat'));
+  const search=section.querySelector('#xc-tools-search');
+  const count=section.querySelector('#xc-tools-count');
+  const empty=section.querySelector('#xc-tools-empty');
+  const title=section.querySelector('#xc-tools-view-title');
+  const description=section.querySelector('#xc-tools-view-description');
+  if(!grid||!filters.length||!cards.length)return;
+  const labels={
+    featured:['Herramientas destacadas','Una selección de herramientas recomendadas para comenzar.'],
+    sistema:['Sistema y rendimiento','Herramientas para revisar y mejorar tu equipo.'],
+    redes:['Redes y conectividad','Utilidades para comprobar y trabajar con conexiones.'],
+    seguridad:['Seguridad digital','Herramientas para proteger y verificar tu información.'],
+    documentos:['Documentos y archivos','Utilidades para crear, convertir y organizar archivos.'],
+    calculadoras:['Calculadoras y conversores','Cálculos y conversiones prácticas para el día a día.'],
+    productividad:['Productividad y utilidades','Herramientas para resolver tareas cotidianas.'],
+    favorites:['Tus herramientas favoritas','Accede rápidamente a las herramientas que guardaste.'],
+    all:['Todas las herramientas','Explora el catálogo completo de XineCom Tools.']
+  };
+  let active='featured';
+  function render(){
+    const query=(search?.value||'').trim().toLocaleLowerCase('es');
+    let visible=0;
+    cards.forEach(card=>{
+      const category=card.dataset.xcCategory||'';
+      const featured=card.dataset.xcFeatured==='true';
+      const haystack=(card.innerText||'').toLocaleLowerCase('es');
+      const categoryMatch=active==='all'||(active==='featured'?featured:active==='favorites'?card.dataset.xcFavorite==='true':category===active);
+      const searchMatch=!query||haystack.includes(query);
+      const show=categoryMatch&&searchMatch;
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    const copy=labels[active]||labels.featured;
+    if(title)title.textContent=copy[0];
+    if(description)description.textContent=copy[1];
+    if(count)count.textContent=visible+' '+(visible===1?'herramienta visible':'herramientas visibles');
+    if(empty)empty.hidden=visible!==0;
+    filters.forEach(button=>{
+      const selected=button.dataset.category===active;
+      button.classList.toggle('is-selected',selected);
+      button.setAttribute('aria-pressed',String(selected));
+    });
+  }
+  filters.forEach(button=>button.addEventListener('click',()=>{
+    active=button.dataset.category||'featured';
+    render();
+  }));
+  search?.addEventListener('input',render);
+  render();
+})();
+</script>
 </body>
 </html>
