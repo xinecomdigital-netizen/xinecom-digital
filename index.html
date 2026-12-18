@@ -6244,5 +6244,73 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
   render();
 })();
 </script>
+
+<style id="xc-services-interaction-fix">
+#servicios .xc-service-details{display:block!important;visibility:visible!important;opacity:1!important}
+#servicios .xc-service-details .xc-detail-content[hidden]{display:none!important}
+#servicios .xc-service-details .xc-detail-content:not([hidden]){display:block!important}
+</style>
+<script id="xc-services-interaction-controller">
+(function(){
+  'use strict';
+  const services=document.getElementById('servicios');
+  if(!services)return;
+  function openContact(service,message){
+    const form=document.getElementById('contactForm');
+    const select=document.getElementById('contactService');
+    const textarea=document.getElementById('contactMessage');
+    const context=document.getElementById('xc-quote-context');
+    if(select&&service){
+      const option=Array.from(select.options).find(o=>o.value.toLowerCase()===service.toLowerCase()||o.textContent.trim().toLowerCase()===service.toLowerCase());
+      if(option)select.value=option.value;
+      else select.value='Otro';
+    }
+    if(textarea){
+      const note=message||('Hola, quiero solicitar información sobre: '+(service||'Soporte TI')+'. ');
+      textarea.value=note;
+    }
+    if(context){
+      context.textContent='Solicitud: '+(service||'Consulta general');
+      context.hidden=false;
+    }
+    const target=document.getElementById('contacto');
+    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    window.setTimeout(()=>{if(textarea)textarea.focus({preventScroll:true});},450);
+  }
+  services.addEventListener('click',function(event){
+    const detail=event.target.closest('.xc-detail-toggle');
+    if(detail&&services.contains(detail)){
+      const content=detail.parentElement?.querySelector('.xc-detail-content');
+      if(content){
+        const open=content.hidden;
+        content.hidden=!open;
+        detail.setAttribute('aria-expanded',String(open));
+        const label=detail.querySelector('span:first-child');
+        if(label)label.textContent=open?'Ocultar detalles':'Ver detalles';
+        const symbol=detail.querySelector('.xc-detail-symbol');
+        if(symbol)symbol.textContent=open?'−':'+';
+        detail.closest('.card')?.classList.toggle('xc-expanded',open);
+      }
+      return;
+    }
+    const more=event.target.closest('.xc-extra-services-toggle');
+    if(more&&services.contains(more)){
+      const panel=services.querySelector('.xc-extra-services-panel');
+      if(panel){
+        const open=panel.hidden;
+        panel.hidden=!open;
+        more.setAttribute('aria-expanded',String(open));
+        const symbol=more.querySelector('.xc-extra-services-symbol');
+        if(symbol)symbol.textContent=open?'−':'+';
+      }
+      return;
+    }
+    const request=event.target.closest('.xc-service-btn,.xc-micro-cta,.xc-business-cta,.xc-issue-grid button');
+    if(request){
+      openContact(request.dataset.service||'Soporte TI',request.dataset.message||'');
+    }
+  });
+})();
+</script>
 </body>
 </html>
