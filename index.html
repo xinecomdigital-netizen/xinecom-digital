@@ -6264,39 +6264,48 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
 <script id="xc-services-interaction-controller">
 (function(){
   'use strict';
-  if(window.__xcServicesControllerV2)return;
-  window.__xcServicesControllerV2=true;
+  if(window.__xcServicesControllerV3)return;
+  window.__xcServicesControllerV3=true;
 
   function openContact(service,message){
-    const select=document.getElementById('contactService');
-    const textarea=document.getElementById('contactMessage');
-    const context=document.getElementById('xc-quote-context');
-    const target=document.getElementById('contacto');
-    const normalized=(service||'Soporte TI').trim().toLowerCase();
+    const requestedService=service||'Soporte TI';
+    const requestedMessage=message||('Hola, quiero solicitar información sobre: '+requestedService+'. ');
 
-    if(select){
-      const option=Array.from(select.options).find(o=>
-        o.value.trim().toLowerCase()===normalized ||
-        o.textContent.trim().toLowerCase()===normalized
-      );
-      select.value=option?option.value:'Otro';
-      select.dispatchEvent(new Event('change',{bubbles:true}));
+    // Contacto pertenece a la vista Ayuda; primero hay que activarla.
+    if(typeof window.XineComShowView==='function'){
+      window.XineComShowView('ayuda');
     }
-    if(textarea){
-      textarea.value=message||('Hola, quiero solicitar información sobre: '+(service||'Soporte TI')+'. ');
-      textarea.dispatchEvent(new Event('input',{bubbles:true}));
-    }
-    if(context){
-      context.textContent='Solicitud: '+(service||'Consulta general');
-      context.hidden=false;
-    }
-    if(target){
-      target.scrollIntoView({behavior:'smooth',block:'start'});
+
+    window.setTimeout(function(){
+      const select=document.getElementById('contactService');
+      const textarea=document.getElementById('contactMessage');
+      const context=document.getElementById('xc-quote-context');
+      const target=document.getElementById('contacto');
+
+      if(select){
+        const normalized=requestedService.trim().toLowerCase();
+        const option=Array.from(select.options).find(function(o){
+          return o.value.trim().toLowerCase()===normalized ||
+            o.textContent.trim().toLowerCase()===normalized;
+        });
+        select.value=option?option.value:'Otro';
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      if(textarea){
+        textarea.value=requestedMessage;
+        textarea.dispatchEvent(new Event('input',{bubbles:true}));
+        textarea.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      if(context){
+        context.textContent='Solicitud: '+requestedService;
+        context.hidden=false;
+      }
+      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
       window.setTimeout(function(){
         const first=document.getElementById('contactName');
         if(first)first.focus({preventScroll:true});
-      },500);
-    }
+      },450);
+    },120);
   }
 
   document.addEventListener('click',function(event){
@@ -6306,8 +6315,7 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
     const detail=target.closest('#servicios .xc-detail-toggle');
     if(detail){
       event.preventDefault();
-      const wrapper=detail.closest('.xc-service-details');
-      const content=wrapper&&wrapper.querySelector('.xc-detail-content');
+      const content=detail.closest('.xc-service-details')?.querySelector('.xc-detail-content');
       if(!content)return;
       const opening=content.hidden;
       content.hidden=!opening;
@@ -6316,8 +6324,7 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
       const symbol=detail.querySelector('.xc-detail-symbol');
       if(label)label.textContent=opening?'Ocultar detalles':'Ver detalles';
       if(symbol)symbol.textContent=opening?'−':'+';
-      const card=detail.closest('.card');
-      if(card)card.classList.toggle('xc-expanded',opening);
+      detail.closest('.card')?.classList.toggle('xc-expanded',opening);
       return;
     }
 
@@ -6339,6 +6346,7 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
     const request=target.closest('#servicios .xc-service-btn, #servicios .xc-micro-cta, #servicios .xc-business-cta, #servicios .xc-issue-grid button');
     if(request){
       event.preventDefault();
+      event.stopPropagation();
       openContact(request.dataset.service||'Soporte TI',request.dataset.message||'');
     }
   },true);
