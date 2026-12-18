@@ -6165,7 +6165,7 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
   };
   let active='featured';
   function normalize(value){
-    return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('es');
+    return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
   }
   function render(){
     const query=normalize(search?.value||'').trim();
