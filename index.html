@@ -3883,6 +3883,47 @@ body footer{
 @media(max-width:600px){#recursos.xc-library{padding:44px 0!important}.xc-library-heading{padding:23px 19px}.xc-category-grid,.xc-resource-grid{grid-template-columns:1fr;gap:12px}.xc-category-card{min-height:140px}.xc-resource-card{min-height:0;padding:19px}.xc-library-section-head h3{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.xc-category-card,.xc-resource-card{transition:none}.xc-category-card:hover,.xc-resource-card:hover{transform:none}}
 </style>
+<!-- XineCom: dimensiones críticas de portada reservadas antes del primer renderizado para evitar CLS. -->
+<style id="xc-hero-critical-layout">
+  body header#inicio {
+    display:block;
+    box-sizing:border-box;
+    min-height:min(740px,100svh);
+    padding:90px 0 75px;
+  }
+  body header#inicio > .hero-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    align-items:center;
+    gap:clamp(28px,4vw,65px);
+    width:90%;
+    max-width:1240px;
+    min-height:480px;
+    margin:0 auto;
+    box-sizing:border-box;
+  }
+  body header#inicio .hero-content,
+  body header#inicio .hero-visual { min-width:0; }
+  body header#inicio .hero-visual {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:420px;
+  }
+  @media(max-width:900px) {
+    body header#inicio { min-height:0; padding:68px 0 55px; }
+    body header#inicio > .hero-grid {
+      grid-template-columns:minmax(0,1fr);
+      gap:28px;
+      min-height:0;
+    }
+    body header#inicio .hero-visual { min-height:0; }
+  }
+  @media(max-width:600px) {
+    body header#inicio { padding:48px 0 42px; }
+    body header#inicio > .hero-grid { width:92%; }
+  }
+</style>
 </head>
 <body>
 <div aria-hidden="true" class="xc-global-tech"><svg preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
