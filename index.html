@@ -5532,7 +5532,7 @@ body.xc-dynamic-mode [data-xc-main-view]:not([hidden]){display:block!important}
   herramientas:['herramientas','utilidades-xinecom'],
   soporte:['servicios'],
   negocios:['automatizacion','empresas'],
-  recursos:['recursos','academy'],
+  recursos:['recursos'],
   nosotros:['sobre-xinecom'],
   ayuda:['faq','contacto']
  };
@@ -5541,7 +5541,7 @@ body.xc-dynamic-mode [data-xc-main-view]:not([hidden]){display:block!important}
  const navTargets={
   '#inicio':'inicio','#herramientas':'herramientas','#servicios':'soporte',
   '#automatizacion':'negocios','#empresas':'negocios','#recursos':'recursos',
-  '#academy':'recursos','#sobre-xinecom':'nosotros','#faq':'ayuda','#contacto':'ayuda'
+  '#sobre-xinecom':'nosotros','#faq':'ayuda','#contacto':'ayuda'
  };
  function viewFromHash(hash){
   const direct=navTargets[hash]; if(direct)return direct;
@@ -5882,12 +5882,12 @@ section#herramientas .tools-grid>.tool[data-xc-category="calculos"] .tool-icon{b
 
 
 <style id="xc-resources-academy-redesign">
+/* Estilos activos de la biblioteca unificada Recursos y Academy. */
 #recursos{position:relative;isolation:isolate;padding:clamp(72px,8vw,108px) 0!important;overflow:hidden}
-#recursos .container,#academy .container{max-width:1180px!important}
-#recursos .eyebrow,#academy .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(0,255,136,.22);border-radius:999px;background:rgba(0,255,136,.055);color:#a7f5cb;font-size:10px;font-weight:900;letter-spacing:.14em}
-#recursos .section-title,#academy .section-title{max-width:850px;margin:19px auto 13px!important;font-size:clamp(34px,4.2vw,54px)!important;line-height:1.06!important;letter-spacing:-.04em}
-#recursos .section-description,#academy .section-description{max-width:720px;margin:0 auto!important;color:#a8b7af;font-size:15px;line-height:1.7}
-#recursos .container{text-align:center}
+#recursos .container{max-width:1180px!important;text-align:center}
+#recursos .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(0,255,136,.22);border-radius:999px;background:rgba(0,255,136,.055);color:#a7f5cb;font-size:10px;font-weight:900;letter-spacing:.14em}
+#recursos .section-title{max-width:850px;margin:19px auto 13px!important;font-size:clamp(34px,4.2vw,54px)!important;line-height:1.06!important;letter-spacing:-.04em}
+#recursos .section-description{max-width:720px;margin:0 auto!important;color:#a8b7af;font-size:15px;line-height:1.7}
 #recursos .xc-resources-lead{margin:38px auto 18px;color:#d5e2da;font-size:13px;font-weight:750;letter-spacing:.02em}
 #recursos .resources-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:0!important}
 #recursos .resource{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:290px;padding:25px 24px 22px!important;text-align:left;border:1px solid rgba(0,255,136,.17)!important;border-radius:19px!important;background:linear-gradient(145deg,rgba(15,24,19,.97),rgba(9,14,12,.98))!important;box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
@@ -5898,27 +5898,14 @@ section#herramientas .tools-grid>.tool[data-xc-category="calculos"] .tool-icon{b
 #recursos .resource p{margin:0 0 24px;color:#a1b0a7;font-size:13px;line-height:1.65}
 #recursos .resource-state{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(255,180,84,.2);border-radius:999px;background:rgba(255,180,84,.06);color:#ffc477;font-size:9px;font-weight:900;letter-spacing:.1em}
 #recursos .resource-state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
-#academy{position:relative;isolation:isolate;padding:clamp(72px,8vw,108px) 0!important;overflow:hidden;background:linear-gradient(135deg,#080d0a,#0c1510 55%,#080c0a)!important;border-top:1px solid rgba(0,255,136,.1)}
-#academy .container{position:relative;z-index:1;max-width:1000px!important;text-align:center;padding:42px 30px 46px;border:1px solid rgba(0,255,136,.2);border-radius:24px;background:linear-gradient(145deg,rgba(13,24,18,.88),rgba(8,13,11,.94));box-shadow:0 22px 60px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.035)}
-#academy .section-description{max-width:690px}
-#academy .xc-academy-topics{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px auto 27px}
-#academy .xc-academy-topic{display:inline-flex;align-items:center;min-height:35px;padding:8px 12px;border:1px solid rgba(0,255,136,.18);border-radius:999px;background:rgba(0,255,136,.055);color:#c7d9ce;font-size:11px;font-weight:700}
-#academy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 19px;border-radius:11px;font-size:13px;font-weight:850}
 @media(max-width:850px){#recursos .resources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#recursos .resource:last-child{grid-column:1/-1;max-width:calc(50% - 9px);width:100%;justify-self:center}}
-@media(max-width:600px){#recursos,#academy{padding:58px 0!important}#recursos .section-title,#academy .section-title{font-size:35px!important}#recursos .section-description,#academy .section-description{font-size:14px}#recursos .resources-grid{grid-template-columns:1fr;gap:13px}#recursos .resource:last-child{grid-column:auto;max-width:none}#recursos .resource{min-height:0;padding:21px!important}#academy .container{padding:30px 18px;border-radius:18px}#academy .xc-academy-topics{gap:7px}}
+@media(max-width:600px){#recursos{padding:58px 0!important}#recursos .section-title{font-size:35px!important}#recursos .section-description{font-size:14px}#recursos .resources-grid{grid-template-columns:1fr;gap:13px}#recursos .resource:last-child{grid-column:auto;max-width:none}#recursos .resource{min-height:0;padding:21px!important}}
 @media(prefers-reduced-motion:reduce){#recursos .resource{transition:none}#recursos .resource:hover{transform:none}}
 
-/* XineCom resource catalogue responsive layout */
+/* Diseño adaptable del catálogo de recursos. */
 @media (max-width: 900px) {
   .xc-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .xc-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .xc-library-heading { padding: 22px 18px; }
-  .xc-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .xc-category-card { min-height: 150px; padding: 15px; }
-  .xc-resource-grid { grid-template-columns: 1fr; gap: 11px; }
-  .xc-resource-card { min-height: 0; }
 }
 </style>
 
