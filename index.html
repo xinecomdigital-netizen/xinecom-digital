@@ -5190,7 +5190,27 @@ body footer{
        ====================================================== */
 
   </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+
+<script id="xc-on-demand-libraries">
+(function(){
+ 'use strict';
+ const sources={barcode:'https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js',qr:'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'};
+ const pending={};
+ window.xcLoadLibrary=function(name){
+  if(!sources[name])return Promise.reject(new Error('Biblioteca no reconocida.'));
+  const ready=name==='barcode'?typeof window.JsBarcode==='function':name==='qr'?typeof window.QRCode==='function':!!window.PDFLib;
+  if(ready)return Promise.resolve();
+  if(pending[name])return pending[name];
+  pending[name]=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=sources[name];script.async=true;
+   script.onload=()=>{const ok=name==='barcode'?typeof window.JsBarcode==='function':name==='qr'?typeof window.QRCode==='function':!!window.PDFLib;if(ok)resolve();else reject(new Error('La biblioteca no quedó disponible.'));};
+   script.onerror=()=>{delete pending[name];reject(new Error('No se pudo descargar la biblioteca. Comprueba tu conexión e inténtalo nuevamente.'));};
+   document.head.appendChild(script);
+  });
+  return pending[name];
+ };
+})();
+</script>
 <script>
 (function(){'use strict';
 const format=document.getElementById('xt-barcode-format');
@@ -5200,10 +5220,10 @@ const height=document.getElementById('xt-barcode-height');
 const preview=document.getElementById('xt-barcode-preview');
 const svg=document.getElementById('xt-barcode-svg');
 const result=document.getElementById('xt-barcode-result');
-window.xtGenerateBarcode=function(){
+window.xtGenerateBarcode=async function(){
  const raw=value.value.trim();
  if(!raw){result.textContent='Ingresa un contenido para generar el código.';preview.style.display='none';return;}
- if(typeof JsBarcode==='undefined'){result.textContent='No se pudo cargar el generador. Comprueba tu conexión a internet e inténtalo nuevamente.';preview.style.display='none';return;}
+ try{await window.xcLoadLibrary('barcode');}catch(error){result.textContent=error.message;preview.style.display='none';return;}
  const type=format.value;
  if(type==='EAN13'&&!/^\d{12,13}$/.test(raw)){result.textContent='EAN-13 requiere 12 o 13 dígitos numéricos.';preview.style.display='none';return;}
  if(type==='UPC'&&!/^\d{11,12}$/.test(raw)){result.textContent='UPC-A requiere 11 o 12 dígitos numéricos.';preview.style.display='none';return;}
@@ -5239,8 +5259,8 @@ window.xtCalculateElectricity=function(){
 };
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+
 <script>
 (function(){'use strict';
 const mode=document.getElementById('xc-pdf-mode');
@@ -5261,7 +5281,8 @@ function download(bytes,name){const blob=new Blob([bytes],{type:'application/pdf
 window.xcPdfReset=function(){files.value='';rangeInput.value='';output.textContent='';};
 window.xcPdfRun=async function(){
  try{
-  if(!window.PDFLib){status('No se pudo cargar el motor PDF. Comprueba tu conexión a Internet y vuelve a intentarlo.');return;}
+  status('Preparando motor PDF…');
+  await window.xcLoadLibrary('pdf');
   const selected=Array.from(files.files||[]);const m=mode.value;
   if(!selected.length){status('Selecciona al menos un archivo PDF.');return;}
   if(m==='merge'&&selected.length<2){status('Para unir documentos debes seleccionar al menos dos archivos PDF.');return;}
@@ -5319,11 +5340,8 @@ function updateQRFields(){
  qrResult.textContent='';
 }
 qrType.addEventListener('change',updateQRFields);
-window.xtGenerateQR=function(){
- if(typeof QRCode==='undefined'){
-  qrResult.textContent='No se pudo cargar el generador QR. Comprueba tu conexión a internet e inténtalo nuevamente.';
-  qrOutput.style.display='none';return;
- }
+window.xtGenerateQR=async function(){
+ try{await window.xcLoadLibrary('qr');}catch(error){qrResult.textContent=error.message;qrOutput.style.display='none';return;}
  let content='';
  const type=qrType.value;
  if(type==='wifi'){
