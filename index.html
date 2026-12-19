@@ -6380,5 +6380,46 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
 
 
 
+
+<script id="xc-extra-services-click-final">
+(function(){
+  'use strict';
+  document.addEventListener('click',function(event){
+    const button=event.target&&event.target.closest&&event.target.closest('#servicios .xc-extra-services-panel .xc-detail-toggle');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const content=button.nextElementSibling;
+    if(!content||!content.classList.contains('xc-detail-content'))return;
+    const opening=content.hasAttribute('hidden');
+    if(opening){
+      content.removeAttribute('hidden');
+      content.style.display='block';
+    }else{
+      content.setAttribute('hidden','');
+      content.style.display='none';
+    }
+    button.setAttribute('aria-expanded',String(opening));
+    const label=button.querySelector('span:first-child');
+    const symbol=button.querySelector('.xc-detail-symbol');
+    if(label)label.textContent=opening?'Ocultar detalles':'Ver detalles';
+    if(symbol)symbol.textContent=opening?'−':'+';
+    const card=button.closest('.card');
+    if(card)card.classList.toggle('xc-expanded',opening);
+  },true);
+})();
+</script>
+<style id="xc-extra-services-click-final-style">
+#servicios .xc-extra-services-panel .xc-extra-grid .card .xc-detail-content[hidden]{display:none!important}
+#servicios .xc-extra-services-panel .xc-extra-grid .card .xc-detail-content:not([hidden]){
+ display:block!important;position:absolute!important;left:0!important;right:0!important;
+ bottom:calc(100% + 7px)!important;z-index:70!important;max-height:180px!important;
+ overflow:auto!important;padding:10px!important;margin:0!important;
+ border:1px solid rgba(0,255,136,.55)!important;border-radius:9px!important;
+ background:#07150d!important;box-shadow:0 12px 28px rgba(0,0,0,.6)!important
+}
+#servicios .xc-extra-services-panel .xc-extra-grid .card .xc-service-details{position:relative!important;overflow:visible!important}
+#servicios .xc-extra-services-panel .xc-extra-grid .card.xc-expanded{z-index:60!important}
+</style>
 </body>
 </html>
