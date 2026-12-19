@@ -3848,13 +3848,13 @@ body footer{
 .xc-library-section-head{display:flex;align-items:center;gap:13px;margin:30px 0 18px;text-align:left}
 .xc-library-section-head h3{margin:0;color:#f4f8f5;font-size:clamp(22px,2.5vw,30px);font-weight:850;letter-spacing:-.03em}
 .xc-library-grid-icon,.xc-featured-heart,.xc-favorites-star{color:var(--green);font-size:30px;line-height:1}
-.xc-category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.xc-category-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:166px;padding:20px;text-align:left;color:#fff;border:1px solid rgba(0,255,136,.24);border-radius:18px;background:linear-gradient(145deg,rgba(13,25,18,.98),rgba(8,14,11,.98));cursor:pointer;transition:.2s}
+.xc-category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.xc-category-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:150px;padding:14px;text-align:left;color:#fff;border:1px solid rgba(0,255,136,.24);border-radius:16px;background:linear-gradient(145deg,rgba(13,25,18,.98),rgba(8,14,11,.98));cursor:pointer;transition:.2s}
 .xc-category-card:hover,.xc-category-card[aria-pressed="true"]{transform:translateY(-3px);border-color:var(--green);box-shadow:0 12px 30px rgba(0,255,136,.08)}
-.xc-category-icon{margin-bottom:12px;color:var(--green);font-size:34px;line-height:1}
-.xc-category-card strong{margin-bottom:5px;font-size:17px}
-.xc-category-card span:not(.xc-category-icon){max-width:95%;color:#b1bdb5;font-size:13px;line-height:1.5}
-.xc-category-card b{position:absolute;right:16px;bottom:14px;color:var(--green);font-size:24px}
+.xc-category-icon{margin-bottom:9px;color:var(--green);font-size:27px;line-height:1}
+.xc-category-card strong{margin-bottom:5px;font-size:14px;line-height:1.25}
+.xc-category-card span:not(.xc-category-icon){max-width:100%;color:#b1bdb5;font-size:11px;line-height:1.4}
+.xc-category-card b{position:absolute;right:12px;bottom:10px;color:var(--green);font-size:20px}
 .xc-featured{margin-top:28px;padding-top:4px;border-top:1px solid rgba(255,255,255,.09)}
 .xc-featured-head{margin-top:25px}
 .xc-featured-heart{font-size:35px;font-weight:900}
@@ -3879,7 +3879,7 @@ body footer{
 .xc-favorites-intro{margin:0 0 16px;color:#aebbb3;font-size:14px}
 .xc-empty-state{grid-column:1/-1;margin:0;padding:20px;border:1px dashed rgba(0,255,136,.22);border-radius:14px;color:#9eaaa2;font-size:14px}
 @media(max-width:1050px){.xc-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.xc-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xc-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.xc-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.xc-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#recursos.xc-library{padding:44px 0!important}.xc-library-heading{padding:23px 19px}.xc-category-grid,.xc-resource-grid{grid-template-columns:1fr;gap:12px}.xc-category-card{min-height:140px}.xc-resource-card{min-height:0;padding:19px}.xc-library-section-head h3{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.xc-category-card,.xc-resource-card{transition:none}.xc-category-card:hover,.xc-resource-card:hover{transform:none}}
 </style>
@@ -4393,21 +4393,17 @@ body footer{
       <h3>Explora por categoría</h3>
     </div>
     <div class="xc-category-grid" aria-label="Categorías de recursos">
-      <button class="xc-category-card" type="button" data-category="soporte" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">▣</span><strong>Soporte TI</strong><span>Diagnóstico, mantenimiento y solución de problemas.</span><b aria-hidden="true">→</b></button>
+      <button class="xc-category-card" type="button" data-category="destacados" aria-pressed="true"><span class="xc-category-icon" aria-hidden="true">✦</span><strong>Destacados</strong><span>Una selección de nuestros recursos recomendados.</span><b aria-hidden="true">→</b></button>
+       <button class="xc-category-card" type="button" data-category="soporte" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">▣</span><strong>Soporte TI</strong><span>Diagnóstico, mantenimiento y solución de problemas.</span><b aria-hidden="true">→</b></button>
       <button class="xc-category-card" type="button" data-category="redes" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">⌁</span><strong>Redes y Conectividad</strong><span>Configuración, seguridad y mejoras de red.</span><b aria-hidden="true">→</b></button>
       <button class="xc-category-card" type="button" data-category="seguridad" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">⬡</span><strong>Seguridad Digital</strong><span>Protección, prevención y buenas prácticas.</span><b aria-hidden="true">→</b></button>
       <button class="xc-category-card" type="button" data-category="negocios" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">▣</span><strong>Negocios y Productividad</strong><span>Plantillas, organización y automatización para emprender.</span><b aria-hidden="true">→</b></button>
       <button class="xc-category-card" type="button" data-category="favoritos" aria-pressed="false"><span class="xc-category-icon" aria-hidden="true">★</span><strong>Favoritos</strong><span>Tus recursos guardados para encontrarlos rápidamente.</span><b aria-hidden="true">→</b></button>
     </div>
 
-    <section class="xc-category-results" id="xc-category-results" aria-live="polite" hidden>
+    <section class="xc-category-results" id="xc-category-results" aria-live="polite">
       <div class="xc-library-section-head"><span class="xc-library-grid-icon" aria-hidden="true">▦</span><h3 id="xc-category-title">Recursos</h3></div>
       <div class="xc-resource-grid" id="xc-category-grid"></div>
-    </section>
-
-    <section class="xc-featured" aria-labelledby="xc-featured-title">
-      <div class="xc-library-section-head xc-featured-head"><span class="xc-featured-heart" aria-hidden="true">♡</span><h3 id="xc-featured-title">Destacados</h3></div>
-      <div class="xc-resource-grid" id="xc-featured-grid" aria-live="polite"></div>
     </section>
 
     <section class="xc-favorites" id="xc-favorites" aria-labelledby="xc-favorites-title">
@@ -4460,15 +4456,14 @@ body footer{
     return `<article class="xc-resource-card ${item.type==='premium'?'is-premium':''}"><button class="xc-favorite-toggle ${isFav?'is-active':''}" type="button" data-favorite="${item.id}" aria-label="${isFav?'Quitar de':'Agregar a'} favoritos" aria-pressed="${isFav}">★</button><div class="xc-resource-icon" aria-hidden="true">${item.icon}</div><h4>${esc(item.title)}</h4><p>${esc(item.desc)}</p><span class="xc-resource-badge ${item.type==='premium'?'premium':'free'}">${item.type==='premium'?'♛ Premium':'♧ Gratis'}</span>${action}</article>`;
   }
   function render() {
-    document.getElementById('xc-featured-grid').innerHTML = featuredIds.map(id=>resources.find(x=>x.id===id)).filter(Boolean).map(card).join('');
     const fav = resources.filter(x=>favorites.has(x.id));
     document.getElementById('xc-favorites-grid').innerHTML = fav.length ? fav.map(card).join('') : '<p class="xc-empty-state">Todavía no has guardado recursos. Pulsa la estrella de una tarjeta para añadirla aquí.</p>';
     const selected = document.querySelector('.xc-category-card[aria-pressed="true"]');
     if (selected) {
       const key = selected.dataset.category;
-      const names = {soporte:'Soporte TI',redes:'Redes y Conectividad',seguridad:'Seguridad Digital',negocios:'Negocios y Productividad',favoritos:'Favoritos'};
-      document.getElementById('xc-category-title').textContent = names[key];
-      const filtered = key==='favoritos' ? resources.filter(x=>favorites.has(x.id)) : resources.filter(x=>x.category===key);
+      const names = {destacados:'Destacados',soporte:'Soporte TI',redes:'Redes y Conectividad',seguridad:'Seguridad Digital',negocios:'Negocios y Productividad',favoritos:'Favoritos'};
+      document.getElementById('xc-category-title').textContent = names[key] || 'Recursos';
+      const filtered = key==='destacados' ? featuredIds.map(id=>resources.find(x=>x.id===id)).filter(Boolean) : key==='favoritos' ? resources.filter(x=>favorites.has(x.id)) : resources.filter(x=>x.category===key);
       document.getElementById('xc-category-grid').innerHTML = filtered.length ? filtered.map(card).join('') : '<p class="xc-empty-state">Todavía no tienes favoritos. Marca con la estrella los recursos que quieras guardar y aparecerán aquí.</p>';
     }
   }
@@ -4484,7 +4479,6 @@ body footer{
     const cat = e.target.closest('.xc-category-card');
     if (cat) {
       document.querySelectorAll('.xc-category-card').forEach(b=>b.setAttribute('aria-pressed',String(b===cat)));
-      document.getElementById('xc-category-results').hidden = false;
       render();
       document.getElementById('xc-category-results').scrollIntoView({behavior:'smooth',block:'start'});
     }
