@@ -4520,7 +4520,7 @@ body footer{
     const isFav = favorites.has(item.id);
     const action = item.type === 'free'
       ? `<a class="xc-resource-action xc-free-action" href="recursos-gratis/${encodeURIComponent(item.file)}" download>Descargar PDF <span aria-hidden="true">↓</span></a>`
-      : `<a class="xc-resource-action xc-premium-action" href="https://wa.me/${wa}?text=${encodeURIComponent('Hola, quisiera información para adquirir el recurso premium: '+item.title+'.')}" target="_blank" rel="noopener noreferrer">☏ Solicitar por WhatsApp</a>`;
+      : `<a class="xc-resource-action xc-premium-action" href="recursos-premium.html?recurso=${encodeURIComponent(item.title)}">☏ Ver cómo adquirir</a>;
     return `<article class="xc-resource-card ${item.type==='premium'?'is-premium':''}"><button class="xc-favorite-toggle ${isFav?'is-active':''}" type="button" data-favorite="${item.id}" aria-label="${isFav?'Quitar de':'Agregar a'} favoritos" aria-pressed="${isFav}">★</button><div class="xc-resource-icon" aria-hidden="true">${item.icon}</div><h4>${esc(item.title)}</h4><p>${esc(item.desc)}</p><span class="xc-resource-badge ${item.type==='premium'?'premium':'free'}">${item.type==='premium'?'♛ Premium':'♧ Gratis'}</span>${action}</article>`;
   }
   function render() {
