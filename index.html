@@ -3859,18 +3859,18 @@ body footer{
 
 
 .xc-resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:stretch}
-.xc-resource-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:248px;padding:16px 15px 14px;border:1px solid rgba(0,255,136,.25);border-radius:18px;background:linear-gradient(145deg,#0d1912,#080d0b);box-shadow:0 14px 36px rgba(0,0,0,.2);text-align:left;transition:transform .2s,border-color .2s}
+.xc-resource-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:232px;padding:14px 13px 12px;border:1px solid rgba(0,255,136,.25);border-radius:18px;background:linear-gradient(145deg,#0d1912,#080d0b);box-shadow:0 14px 36px rgba(0,0,0,.2);text-align:left;transition:transform .2s,border-color .2s}
 .xc-resource-card:hover{transform:translateY(-3px);border-color:rgba(0,255,136,.55)}
 .xc-resource-card.is-premium{border-color:rgba(190,89,255,.62);background:linear-gradient(145deg,#171020,#0c0c12)}
 .xc-resource-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:11px;border:1px solid rgba(0,255,136,.22);border-radius:14px;background:rgba(0,255,136,.09);color:var(--green);font-size:27px}
 .is-premium .xc-resource-icon{border-color:rgba(190,89,255,.3);background:rgba(160,75,255,.13);color:#c77aff}
-.xc-resource-card h4{margin:0 28px 7px 0;color:#f4f8f5;font-size:15px;line-height:1.28;letter-spacing:-.02em}
-.xc-resource-card p{margin:0 0 12px;color:#aebbb3;font-size:12px;line-height:1.5}
+.xc-resource-card h4{margin:0 28px 6px 0;color:#f4f8f5;font-size:14px;line-height:1.28;letter-spacing:-.02em}
+.xc-resource-card p{margin:0 0 10px;color:#aebbb3;font-size:11.5px;line-height:1.45}
 .xc-favorite-toggle{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(0,0,0,.22);color:#fff;font-size:21px;cursor:pointer}
 .xc-favorite-toggle.is-active{color:#00ff88;border-color:rgba(0,255,136,.6);background:rgba(0,255,136,.1)}
-.xc-resource-badge{display:inline-flex;align-items:center;margin-top:auto;margin-bottom:13px;padding:5px 10px;border:1px solid rgba(0,255,136,.3);border-radius:999px;background:rgba(0,255,136,.08);color:#b9ffd9;font-size:12px;font-weight:800}
+.xc-resource-badge{display:inline-flex;align-items:center;margin-top:auto;margin-bottom:10px;padding:4px 9px;border:1px solid rgba(0,255,136,.3);border-radius:999px;background:rgba(0,255,136,.08);color:#b9ffd9;font-size:12px;font-weight:800}
 .xc-resource-badge.premium{border-color:rgba(190,89,255,.5);background:rgba(160,75,255,.12);color:#e0b9ff}
-.xc-resource-action{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;min-height:37px;padding:8px 9px;border-radius:12px;background:var(--green);color:#00190d;font-size:13px;font-weight:900;text-align:center}
+.xc-resource-action{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;min-height:34px;padding:7px 8px;border-radius:12px;background:var(--green);color:#00190d;font-size:13px;font-weight:900;text-align:center}
 .xc-premium-action{background:linear-gradient(90deg,#9a4be8,#c15dff);color:#13051e}
 .xc-category-results{margin-top:24px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:90px}
 .xc-category-results[hidden]{display:none}
@@ -4535,7 +4535,7 @@ body footer{
     {id:'pr10',title:'Biblioteca de Plantillas Profesionales TI y Negocios',desc:'Plantillas listas para adaptar a tareas técnicas y procesos de pequeños negocios.',category:'negocios',icon:'▤'}
   ];
   const resources = [...free.map(x=>({...x,type:'free'})),...premium.map(x=>({...x,type:'premium'}))];
-  const featuredIds = ['gr01','gr02','gr04','pr01','pr02','pr08'];
+  const featuredIds = ['gr01','gr02','gr04','gr10','pr01','pr02','pr03','pr08'];
   const wa = '56950121028';
   const storageKey = 'xinecom-resource-favorites-v1';
   let favorites = new Set();
