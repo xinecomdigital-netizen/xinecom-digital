@@ -5627,6 +5627,41 @@ window.xcCreateDocument=function(){const get=id=>document.getElementById(id).val
 </style>
 
 
+
+<style id="xc-formatting-details-visibility-fix">
+/* Los detalles de formateo se muestran dentro de la tarjeta, sin quedar recortados */
+#servicios .xc-primary-services .xc-service-details{
+  position:relative!important;
+  overflow:visible!important;
+  order:2;
+}
+#servicios .xc-primary-services .xc-service-details .xc-detail-content:not([hidden]){
+  display:block!important;
+  position:static!important;
+  inset:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:10px 11px 12px!important;
+  margin:0!important;
+  border:0!important;
+  border-top:1px solid rgba(0,255,136,.18)!important;
+  border-radius:0 0 9px 9px!important;
+  background:rgba(0,0,0,.12)!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+#servicios .xc-primary-services .xc-service-details .xc-detail-content p{
+  display:block!important;
+  margin:0 0 7px!important;
+  color:#c4d5ca!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+#servicios .xc-primary-services .xc-service-details .xc-detail-content p:last-child{margin-bottom:0!important}
+#servicios .xc-primary-services .xc-service-btn{order:3}
+</style>
+
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 </script>
 
