@@ -6568,5 +6568,26 @@ body nav .nav-links>li>a.xc-nav-cta:focus-visible{
 #servicios .xc-extra-services-panel .xc-extra-grid .card .xc-service-details{position:relative!important;overflow:visible!important}
 #servicios .xc-extra-services-panel .xc-extra-grid .card.xc-expanded{z-index:60!important}
 </style>
+
+<style id="xc-formatting-details-final-override">
+/* Última regla de cascada: prevalece sobre los paneles flotantes antiguos */
+html body #servicios .xc-formatting-card .xc-service-details .xc-detail-content:not([hidden]){
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:12px!important;margin:0!important;
+  border:0!important;border-top:1px solid rgba(0,255,136,.25)!important;
+  border-radius:0!important;background:rgba(0,0,0,.12)!important;box-shadow:none!important;
+  transform:none!important;clip:auto!important;clip-path:none!important;
+}
+html body #servicios .xc-formatting-card .xc-service-details .xc-detail-content:not([hidden]) p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#d1e0d6!important;font-size:13px!important;line-height:1.6!important;
+ margin:0 0 8px!important;min-height:0!important;
+}
+html body #servicios .xc-formatting-card .xc-service-details .xc-detail-content:not([hidden]) p:last-child{margin-bottom:0!important}
+html body #servicios .xc-formatting-card .xc-service-details .xc-detail-content[hidden]{display:none!important}
+</style>
+
 </body>
 </html>
