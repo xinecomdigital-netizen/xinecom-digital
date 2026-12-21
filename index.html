@@ -4085,7 +4085,7 @@ body footer{
 <div class="xc-service-details"><button class="xc-detail-toggle" type="button" aria-expanded="false"><span>Ver detalles</span><span class="xc-detail-symbol" aria-hidden="true">+</span></button><div class="xc-detail-content" hidden><p>Incluye revisión del problema y aplicación de soluciones según el estado del sistema. Reinstalaciones, recuperación de información, licencias y repuestos se cotizan por separado cuando sean necesarios.</p></div></div>
 <button class="btn btn-secondary btn-small xc-service-btn" data-service="Errores de Windows" type="button">Solucionar Windows →</button>
 </article>
-<article class="card">
+<article class="card xc-formatting-card">
 <div class="card-icon">🪟</div>
 <h3>Formateo de Windows</h3>
 <p>Reinstalación limpia de Windows para recuperar un sistema operativo estable y listo para configurar.</p>
@@ -4094,7 +4094,7 @@ body footer{
 <div class="xc-service-details"><button class="xc-detail-toggle" type="button" aria-expanded="false"><span>Ver detalles</span><span class="xc-detail-symbol" aria-hidden="true">+</span></button><div class="xc-detail-content" hidden><p><strong>$10.000 · Solo formateo:</strong> reinstalación de Windows sin respaldo de información.</p><p><strong>$15.000 · Formateo con respaldo:</strong> respaldo de archivos personales antes de reinstalar Windows.</p><p>El respaldo considera archivos accesibles y espacio disponible. Programas, licencias y recuperación de datos dañados no están incluidos.</p></div></div>
 <button class="btn btn-secondary btn-small xc-service-btn" data-service="Formateo de Windows" type="button">Solicitar formateo →</button>
 </article>
-<article class="card">
+<article class="card xc-formatting-card">
 <div class="card-icon">🍎</div>
 <h3>Formateo de macOS</h3>
 <p>Reinstalación de macOS para dejar tu Mac con una instalación limpia y preparada para configurar.</p>
@@ -5660,6 +5660,26 @@ window.xcCreateDocument=function(){const get=id=>document.getElementById(id).val
 }
 #servicios .xc-primary-services .xc-service-details .xc-detail-content p:last-child{margin-bottom:0!important}
 #servicios .xc-primary-services .xc-service-btn{order:3}
+</style>
+
+
+<style id="xc-formatting-card-details-fix-v2">
+/* Precios de formateo: desplegar en el flujo de la tarjeta, no como ventana flotante */
+#servicios .xc-formatting-card{position:relative!important;overflow:visible!important}
+#servicios .xc-formatting-card .xc-service-details{position:relative!important;display:block!important;overflow:visible!important;z-index:5!important}
+#servicios .xc-formatting-card .xc-service-details .xc-detail-content:not([hidden]){
+ display:block!important;position:static!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ width:auto!important;max-height:none!important;overflow:visible!important;
+ padding:11px 12px 12px!important;margin:0!important;
+ border:0!important;border-top:1px solid rgba(0,255,136,.22)!important;border-radius:0!important;
+ background:rgba(0,0,0,.12)!important;box-shadow:none!important;
+}
+#servicios .xc-formatting-card .xc-service-details .xc-detail-content p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:0 0 8px!important;color:#d1e0d6!important;font-size:13px!important;line-height:1.6!important;
+}
+#servicios .xc-formatting-card .xc-service-details .xc-detail-content p:last-child{margin-bottom:0!important}
+#servicios .xc-formatting-card.xc-expanded{z-index:12!important}
 </style>
 
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
