@@ -6169,6 +6169,95 @@ footer{
 @media(prefers-reduced-motion:reduce){body,.xc-hero-v4{animation:none!important}}
 </style>
 
+
+<style id="xc-color-revolution-v8">
+/* V8 — cambio cromático visible: los colores ahora viven en las secciones */
+html,body{background:#080b12!important}
+body{
+ background:
+  radial-gradient(ellipse 75vw 55vh at 4% 8%,rgba(57,255,136,.30),transparent 70%),
+  radial-gradient(ellipse 70vw 58vh at 98% 16%,rgba(151,74,255,.31),transparent 68%),
+  radial-gradient(ellipse 72vw 65vh at 54% 72%,rgba(24,139,255,.23),transparent 70%),
+  linear-gradient(135deg,#09130f,#111020 52%,#091522)!important;
+ background-attachment:fixed!important;
+}
+nav{
+ background:linear-gradient(100deg,rgba(4,22,13,.97),rgba(28,12,43,.96),rgba(5,20,34,.97))!important;
+ border-bottom:1px solid rgba(57,255,136,.5)!important;
+ box-shadow:0 8px 36px rgba(57,255,136,.12),0 8px 40px rgba(151,74,255,.12)!important;
+}
+#inicio.xc-hero-v4{
+ background:
+  radial-gradient(ellipse at 14% 18%,rgba(57,255,136,.48),transparent 42%),
+  radial-gradient(ellipse at 85% 12%,rgba(167,78,255,.44),transparent 42%),
+  radial-gradient(ellipse at 72% 90%,rgba(23,155,255,.36),transparent 44%),
+  linear-gradient(118deg,#071b11 0%,#17102a 53%,#081d30 100%)!important;
+}
+#herramientas{
+ background:
+  radial-gradient(ellipse at 0% 12%,rgba(57,255,136,.34),transparent 48%),
+  radial-gradient(ellipse at 100% 88%,rgba(0,190,255,.26),transparent 48%),
+  linear-gradient(120deg,rgba(5,39,25,.97),rgba(7,27,39,.96))!important;
+}
+#recursos{
+ background:
+  radial-gradient(ellipse at 100% 5%,rgba(175,88,255,.38),transparent 48%),
+  radial-gradient(ellipse at 0% 100%,rgba(57,255,136,.20),transparent 48%),
+  linear-gradient(120deg,rgba(30,13,48,.98),rgba(12,20,42,.97))!important;
+}
+#servicios{
+ background:
+  radial-gradient(ellipse at 0% 15%,rgba(0,231,184,.30),transparent 48%),
+  radial-gradient(ellipse at 100% 85%,rgba(57,255,136,.25),transparent 48%),
+  linear-gradient(120deg,rgba(5,37,36,.98),rgba(8,27,32,.97))!important;
+}
+#empresas{
+ background:
+  radial-gradient(ellipse at 100% 8%,rgba(39,145,255,.38),transparent 48%),
+  radial-gradient(ellipse at 0% 92%,rgba(172,78,255,.28),transparent 48%),
+  linear-gradient(120deg,rgba(9,24,53,.98),rgba(25,13,46,.97))!important;
+}
+#contacto{
+ background:
+  radial-gradient(ellipse at 0% 10%,rgba(57,255,136,.30),transparent 48%),
+  radial-gradient(ellipse at 100% 90%,rgba(255,72,177,.25),transparent 48%),
+  linear-gradient(120deg,rgba(5,35,26,.98),rgba(31,13,39,.97))!important;
+}
+/* superficies de tarjetas con tinte cromático, sin sacrificar lectura */
+#herramientas .tool,#herramientas .xc-extra-card,
+#recursos .resource,#recursos .xc-category-card,
+#servicios .card,#empresas .card,#contacto .card,
+.xc-home-tool-card,.xc-academy-card,.xc-social-reel{
+ background:
+  linear-gradient(145deg,rgba(25,39,48,.97),rgba(10,20,27,.98))!important;
+ border:1px solid rgba(143,255,205,.28)!important;
+ box-shadow:0 16px 40px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#herramientas .tool:hover,#recursos .resource:hover,
+#servicios .card:hover,#empresas .card:hover,
+.xc-home-tool-card:hover,.xc-academy-card:hover{
+ border-color:rgba(57,255,136,.65)!important;
+ box-shadow:0 18px 46px rgba(0,0,0,.30),0 0 32px rgba(57,255,136,.16)!important;
+}
+#herramientas .tool-icon,#recursos .xc-resource-icon,
+#servicios .card-icon{
+ box-shadow:0 0 24px rgba(57,255,136,.16)!important;
+}
+footer{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(57,255,136,.24),transparent 48%),
+  radial-gradient(ellipse at 90% 10%,rgba(164,77,255,.25),transparent 48%),
+  linear-gradient(180deg,#101522,#05080d)!important;
+ border-top:1px solid rgba(168,112,255,.32)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ body{background-size:130% 130%,140% 140%,140% 140%,100% 100%!important;animation:xcV8ColorFlow 25s ease-in-out infinite alternate}
+ @keyframes xcV8ColorFlow{0%{background-position:0% 0%,100% 0%,50% 50%,center}100%{background-position:35% 30%,65% 35%,40% 85%,center}}
+}
+@media(max-width:760px){body{background-attachment:scroll!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
+</style>
+
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 </script>
 
