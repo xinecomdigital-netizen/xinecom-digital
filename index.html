@@ -6258,6 +6258,74 @@ footer{
 @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 </style>
 
+
+<style id="xc-visual-redesign-v9">
+/* V9 — intervención sobre el HERO REAL (es un header, no una section) */
+html body header#inicio.xc-hero-v4{
+  isolation:isolate!important;
+  background:
+    radial-gradient(ellipse 42% 70% at 8% 18%,rgba(57,255,136,.30),transparent 72%),
+    radial-gradient(ellipse 42% 65% at 88% 12%,rgba(153,91,255,.30),transparent 70%),
+    radial-gradient(ellipse 46% 70% at 76% 100%,rgba(35,155,255,.22),transparent 72%),
+    linear-gradient(112deg,#071b12 0%,#0b1719 43%,#17102a 76%,#091827 100%)!important;
+}
+html body header#inicio.xc-hero-v4:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,#39ff88 0%,#26d9b0 32%,#438dff 66%,#a36bff 100%);
+  box-shadow:0 0 28px rgba(76,190,255,.35);
+}
+html body header#inicio.xc-hero-v4 .xc-v4-layout{z-index:2}
+html body header#inicio.xc-hero-v4 .xc-v4-copy{
+  position:relative;padding:34px 0 34px 28px;
+}
+html body header#inicio.xc-hero-v4 .xc-v4-copy:before{
+  content:"";position:absolute;left:0;top:28px;bottom:28px;width:4px;border-radius:8px;
+  background:linear-gradient(180deg,#39ff88 0%,#39d6c2 48%,#a477ff 100%);
+  box-shadow:0 0 24px rgba(57,255,136,.28);
+}
+html body header#inicio.xc-hero-v4 .xc-v4-kicker{
+  background:linear-gradient(100deg,rgba(57,255,136,.16),rgba(115,94,255,.13));
+  border-color:rgba(112,255,190,.48);
+  box-shadow:0 8px 30px rgba(57,255,136,.12),inset 0 1px rgba(255,255,255,.08);
+}
+html body header#inicio.xc-hero-v4 .xc-v4-copy h1 span{
+  background:linear-gradient(90deg,#39ff88 0%,#53f5c2 48%,#9c8cff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 0 18px rgba(57,255,136,.20));
+}
+html body header#inicio.xc-hero-v4 .xc-v4-stage-halo{
+  opacity:1!important;filter:blur(58px)!important;
+  background:conic-gradient(from 30deg,rgba(57,255,136,.36),rgba(61,190,255,.28),rgba(157,93,255,.38),rgba(57,255,136,.36))!important;
+}
+html body header#inicio.xc-hero-v4 .xc-v4-orbit-a{border-color:rgba(57,255,136,.38)}
+html body header#inicio.xc-hero-v4 .xc-v4-orbit-b{border-color:rgba(164,125,255,.38)}
+html body header#inicio.xc-hero-v4 .xc-v4-card{
+  background:linear-gradient(145deg,rgba(13,39,27,.97),rgba(12,22,35,.97) 58%,rgba(28,17,46,.96))!important;
+  border:1px solid rgba(128,255,190,.48)!important;
+  box-shadow:0 34px 90px rgba(0,0,0,.48),0 0 0 1px rgba(148,118,255,.18),0 0 58px rgba(57,255,136,.15)!important;
+}
+html body header#inicio.xc-hero-v4 .xc-v4-service{
+  background:linear-gradient(100deg,rgba(57,255,136,.10),rgba(70,110,160,.10),rgba(157,93,255,.07));
+  border-color:rgba(173,225,201,.20);
+}
+html body header#inicio.xc-hero-v4 .xc-v4-service:nth-of-type(2){
+  border-color:rgba(57,255,136,.48);
+  background:linear-gradient(100deg,rgba(57,255,136,.19),rgba(57,255,136,.055));
+}
+html body header#inicio.xc-hero-v4 .xc-v4-service:nth-of-type(3){
+  background:linear-gradient(100deg,rgba(151,91,255,.18),rgba(151,91,255,.045));
+}
+html body header#inicio.xc-hero-v4 .xc-v4-bottom{
+  background:linear-gradient(90deg,rgba(5,22,14,.88),rgba(20,14,35,.88),rgba(6,21,34,.88));
+  border-top-color:rgba(139,186,255,.22);
+}
+@media(max-width:760px){
+ html body header#inicio.xc-hero-v4 .xc-v4-copy{padding:24px 0 24px 18px}
+ html body header#inicio.xc-hero-v4 .xc-v4-copy:before{top:20px;bottom:20px}
+}
+</style>
+
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 </script>
 
