@@ -4664,8 +4664,6 @@ body footer{
     return `<article class="xc-resource-card ${item.type==='premium'?'is-premium':''}"><button class="xc-favorite-toggle ${isFav?'is-active':''}" type="button" data-favorite="${item.id}" aria-label="${isFav?'Quitar de':'Agregar a'} favoritos" aria-pressed="${isFav}">★</button><div class="xc-resource-icon" aria-hidden="true">${item.icon}</div><h4>${esc(item.title)}</h4><p>${esc(item.desc)}</p><span class="xc-resource-badge ${item.type==='premium'?'premium':'free'}">${item.type==='premium'?'♛ Premium':'♧ Gratis'}</span>${action}</article>`;
   }
   function render() {
-    const fav = resources.filter(x=>favorites.has(x.id));
-    document.getElementById('xc-favorites-grid').innerHTML = fav.length ? fav.map(card).join('') : '<p class="xc-empty-state">Todavía no has guardado recursos. Pulsa la estrella de una tarjeta para añadirla aquí.</p>';
     const selected = document.querySelector('.xc-category-card[aria-pressed="true"]');
     if (selected) {
       const key = selected.dataset.category;
