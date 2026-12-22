@@ -2838,6 +2838,19 @@ gtag('set','ads_data_redaction',true);
 .xc-academy-accordion>.xc-academy-categories{margin-top:16px}
 .xc-academy-accordion>.xc-academy-grid{margin-bottom:18px}
 @media(max-width:600px){.xc-academy-summary{min-height:68px;padding:12px 14px}.xc-academy-summary-description{font-size:.72rem}}
+
+/* Academy: seis artículos visibles y seis adicionales desplegables */
+.xc-academy-accordion{margin-top:22px;border:1px solid rgba(57,255,136,.25);border-radius:15px;background:rgba(7,17,11,.94);overflow:hidden}
+.xc-academy-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;padding:14px 20px}
+.xc-academy-more{margin:16px 18px 18px;border:1px solid rgba(0,255,136,.25);border-radius:12px;background:rgba(5,14,9,.92);overflow:hidden}
+.xc-academy-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;list-style:none;cursor:pointer;color:#eafff1;font-size:13px;font-weight:850}
+.xc-academy-more>summary::-webkit-details-marker{display:none}
+.xc-academy-more>summary:hover{background:rgba(0,255,136,.045);color:#39ff88}
+.xc-academy-more-plus{color:#39ff88;font-size:20px;line-height:1;transition:transform .2s ease}
+.xc-academy-more[open]>summary{border-bottom:1px solid rgba(0,255,136,.15)}
+.xc-academy-more[open]>.xc-academy-more-plus{transform:rotate(45deg)}
+.xc-academy-more .xc-academy-grid{padding:14px 14px 16px;margin:0}
+@media(max-width:600px){.xc-academy-summary{min-height:68px;padding:12px 14px}}
 </style>
 <style>
 .x-tool-panel{margin-top:35px;border:1px solid var(--border-green);border-radius:20px;background:#0b100d;padding:clamp(18px,4vw,30px)}.x-tool-panel[hidden],.x-tool-body[hidden]{display:none!important}.x-tool-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.x-tool-header h3{font-size:23px}.x-tool-body p{color:var(--muted);margin-bottom:16px}.x-tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}.x-tool-body label{display:block;color:#c6d0c8;font-size:13px;font-weight:700;margin-bottom:12px}.x-tool-body input,.x-tool-body select,.x-tool-body textarea{display:block;width:100%;margin-top:7px;padding:12px;background:#050706;color:white;border:1px solid #364339;border-radius:9px;font:inherit}.x-tool-result{margin-top:18px;padding:16px;border:1px solid var(--border-green);background:rgba(0,255,136,.06);color:var(--green);border-radius:10px;font-weight:800}.x-grade-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:8px}.x-grade-row button{margin-bottom:12px}.x-tool-hint{font-size:12px;margin-top:14px}.x-tool-panel .btn{margin-top:4px}@media(max-width:600px){.x-grade-row{grid-template-columns:1fr 1fr}.x-grade-row button{grid-column:span 2}}
@@ -4519,15 +4532,15 @@ body footer{
     </section>
 
 
-    <details class="xc-academy-home xc-academy-accordion" aria-labelledby="xc-academy-title">
-      <summary class="xc-academy-summary">
+    <section class="xc-academy-home xc-academy-accordion" aria-labelledby="xc-academy-title">
+      <div class="xc-academy-summary">
         <span class="xc-academy-summary-copy">
           <span class="xc-academy-kicker">APRENDE A TU RITMO</span>
           <span class="xc-academy-summary-title" id="xc-academy-title">XineCom <b>Academy</b></span>
           <span class="xc-academy-summary-description">Guías y consejos prácticos de tecnología.</span>
         </span>
         <span class="xc-academy-summary-plus" aria-hidden="true">+</span>
-      </summary>
+      </div>
       <div class="xc-academy-categories" aria-label="Temas de Academy">
         <span>Windows y productividad</span><span>Seguridad digital</span><span>Hardware y conectividad</span><span>Tecnología para negocios</span>
       </div>
@@ -4538,6 +4551,10 @@ body footer{
         <article class="xc-academy-card"><span class="xc-academy-card-tag">WINDOWS</span><h4>Cómo controlar los programas que inician con Windows</h4><p>Evita que aplicaciones innecesarias ralenticen el inicio.</p><a href="academy/programas-inicio-windows.html">Leer artículo <span aria-hidden="true">→</span></a></article>
         <article class="xc-academy-card"><span class="xc-academy-card-tag">SEGURIDAD</span><h4>Cómo crear contraseñas seguras y fáciles de gestionar</h4><p>Protege tus cuentas con hábitos simples y prácticos.</p><a href="academy/contrasenas-seguras.html">Leer artículo <span aria-hidden="true">→</span></a></article>
         <article class="xc-academy-card"><span class="xc-academy-card-tag">SEGURIDAD</span><h4>Cómo reconocer correos y mensajes fraudulentos</h4><p>Señales para detectar engaños antes de abrir enlaces o adjuntos.</p><a href="academy/reconocer-correos-fraudulentos.html">Leer artículo <span aria-hidden="true">→</span></a></article>
+      </div>
+      <details class="xc-academy-more">
+        <summary><span>Ver los 6 artículos restantes</span><span class="xc-academy-more-plus" aria-hidden="true">+</span></summary>
+              <div class="xc-academy-grid">
         <article class="xc-academy-card"><span class="xc-academy-card-tag">SEGURIDAD</span><h4>Qué es la verificación en dos pasos y cómo activarla</h4><p>Agrega una capa de protección a tus cuentas más importantes.</p><a href="academy/verificacion-dos-pasos.html">Leer artículo <span aria-hidden="true">→</span></a></article>
         <article class="xc-academy-card"><span class="xc-academy-card-tag">SEGURIDAD</span><h4>Copias de seguridad: qué guardar y dónde</h4><p>Una forma sencilla de proteger fotos, documentos y archivos de trabajo.</p><a href="academy/copias-de-seguridad.html">Leer artículo <span aria-hidden="true">→</span></a></article>
         <article class="xc-academy-card"><span class="xc-academy-card-tag">HARDWARE</span><h4>SSD o HDD: cuál conviene para tu computador</h4><p>Conoce las diferencias y cuándo vale la pena cambiar de unidad.</p><a href="academy/ssd-vs-hdd.html">Leer artículo <span aria-hidden="true">→</span></a></article>
@@ -4545,6 +4562,7 @@ body footer{
         <article class="xc-academy-card"><span class="xc-academy-card-tag">CONECTIVIDAD</span><h4>Cómo mejorar la señal Wi-Fi en casa</h4><p>Pequeños cambios para lograr una conexión más estable.</p><a href="academy/mejorar-wifi.html">Leer artículo <span aria-hidden="true">→</span></a></article>
         <article class="xc-academy-card"><span class="xc-academy-card-tag">NEGOCIOS</span><h4>Mantenimiento preventivo: una rutina simple para tu PC</h4><p>Cuida tus equipos con tareas fáciles y periódicas.</p><a href="academy/mantenimiento-preventivo-pc.html">Leer artículo <span aria-hidden="true">→</span></a></article>
       </div>
+      </section>
     </details>
 
     <section class="xc-social-learning" aria-labelledby="xc-social-learning-title">
