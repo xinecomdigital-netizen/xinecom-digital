@@ -6326,6 +6326,56 @@ html body header#inicio.xc-hero-v4 .xc-v4-bottom{
 }
 </style>
 
+
+<style id="xc-experience-redesign-v10">
+:root{--xc-ink:#10151d;--xc-paper:#f4f7f5;--xc-mint:#39ff88;--xc-violet:#8d62ff;--xc-blue:#38a8ff}
+html body{background:#f4f7f5!important;color:#10151d}
+html body header#inicio.xc-hero-v4{min-height:760px!important;background:radial-gradient(ellipse 38% 72% at 8% 16%,rgba(57,255,136,.34),transparent 72%),radial-gradient(ellipse 40% 68% at 90% 12%,rgba(142,98,255,.36),transparent 70%),radial-gradient(ellipse 44% 65% at 78% 100%,rgba(56,168,255,.25),transparent 72%),linear-gradient(112deg,#071a12,#0c1720 48%,#1a1030)!important}
+html body header#inicio.xc-hero-v4 .xc-v4-copy h1{font-size:clamp(62px,7.4vw,100px);letter-spacing:-5.5px}
+html body header#inicio.xc-hero-v4 .xc-v4-copy h1 span{background:linear-gradient(90deg,#39ff88,#7bf5d0 42%,#a58aff 82%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html body header#inicio.xc-hero-v4 .xc-v4-card{transform:rotate(1deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html body header#inicio.xc-hero-v4 .xc-v4-card:hover{transform:rotate(0) translateY(-8px)}
+html body header#inicio.xc-hero-v4 .xc-v4-float-top{animation:xcFloatOne 6s ease-in-out infinite}
+html body header#inicio.xc-hero-v4 .xc-v4-float-bottom{animation:xcFloatTwo 7s ease-in-out infinite}
+html body header#inicio.xc-hero-v4 .xc-v4-spark-one{animation:xcSpark 4s ease-in-out infinite}
+html body header#inicio.xc-hero-v4 .xc-v4-spark-two{animation:xcSpark 5s ease-in-out infinite reverse}
+@keyframes xcFloatOne{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@keyframes xcFloatTwo{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(12px) rotate(-1deg)}}
+@keyframes xcSpark{0%,100%{opacity:.45;scale:.8;rotate:0deg}50%{opacity:1;scale:1.25;rotate:35deg}}
+html body #inicio-herramientas{color:#14221a!important;padding:92px 0 100px!important;background:radial-gradient(ellipse at 0 0,rgba(57,255,136,.24),transparent 38%),radial-gradient(ellipse at 100% 95%,rgba(56,168,255,.16),transparent 38%),linear-gradient(135deg,#f4fff8,#f4f7ff 55%,#f8f3ff)!important;overflow:hidden}
+html body #inicio-herramientas:before,html body .xc-academy-home:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.20;background-image:radial-gradient(rgba(24,75,49,.22) 1px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(135deg,#000,transparent 62%)}
+html body #inicio-herramientas .section-title{color:#101c16!important}
+html body #inicio-herramientas .section-description{color:#52635a!important}
+html body #inicio-herramientas .xc-home-feature{background:rgba(255,255,255,.86)!important;color:#14221a!important;border:1px solid rgba(31,91,58,.14)!important;border-radius:22px!important;box-shadow:0 14px 36px rgba(26,67,45,.08)!important;backdrop-filter:blur(12px);transition:transform .35s,box-shadow .35s,border-color .35s!important}
+html body #inicio-herramientas .xc-home-feature:nth-child(3n+2){background:linear-gradient(145deg,#f0eaff,#fff)!important}
+html body #inicio-herramientas .xc-home-feature:nth-child(3n){background:linear-gradient(145deg,#e8f5ff,#fff)!important}
+html body #inicio-herramientas .xc-home-feature:hover{transform:translateY(-9px)!important;box-shadow:0 24px 50px rgba(26,67,45,.15)!important;border-color:rgba(57,190,117,.45)!important}
+html body #inicio-herramientas .xc-home-feature h3{color:#15241b!important}
+html body #inicio-herramientas .xc-home-feature p{color:#53645a!important}
+html body #recursos.xc-library{background:linear-gradient(135deg,#f6f2ff,#f5faff 55%,#effcf5)!important;color:#151522!important}
+html body #recursos .section-title,html body #recursos h3,html body #recursos h4{color:#151522}
+html body #recursos .section-description,html body #recursos p{color:#59616c}
+html body #recursos .xc-category-card,html body #recursos .xc-academy-card,html body #recursos .xc-resource{background:rgba(255,255,255,.9)!important;color:#151522!important;border:1px solid rgba(91,76,145,.15)!important;box-shadow:0 12px 34px rgba(46,35,85,.08)!important;transition:transform .3s,box-shadow .3s,border-color .3s!important}
+html body #recursos .xc-category-card:hover,html body #recursos .xc-academy-card:hover,html body #recursos .xc-resource:hover{transform:translateY(-7px)!important;box-shadow:0 22px 44px rgba(46,35,85,.14)!important;border-color:rgba(141,98,255,.5)!important}
+html body #recursos .xc-academy-card:nth-child(3n+1){border-top:4px solid #39d98a!important}
+html body #recursos .xc-academy-card:nth-child(3n+2){border-top:4px solid #8d62ff!important}
+html body #recursos .xc-academy-card:nth-child(3n){border-top:4px solid #38a8ff!important}
+html body .xc-academy-home{position:relative;overflow:hidden;background:linear-gradient(120deg,#f0fff6,#f1edff 55%,#eaf6ff)!important;border:1px solid rgba(106,90,160,.14)!important;border-radius:28px!important;color:#151522!important;box-shadow:0 22px 60px rgba(35,40,80,.09)!important}
+html body .xc-academy-home .xc-academy-summary-title{color:#151522!important}
+html body .xc-academy-home .xc-academy-summary-description,html body .xc-academy-home .xc-academy-categories{color:#59616c!important}
+html body .xc-social-learning{position:relative;overflow:hidden;background:linear-gradient(125deg,#101d28,#17203a 55%,#25153a)!important;border:1px solid rgba(145,120,255,.28)!important}
+html body .xc-social-reel{transition:transform .35s,box-shadow .35s!important}
+html body .xc-social-reel:hover{transform:translateY(-7px) rotate(-.4deg)!important}
+html body #servicios.xc-view-active{background:radial-gradient(ellipse at 0 0,rgba(57,255,136,.20),transparent 42%),linear-gradient(135deg,#071a13,#101b25 65%,#15102a)!important}
+html body #herramientas.xc-view-active{background:radial-gradient(ellipse at 100% 0,rgba(56,168,255,.22),transparent 40%),linear-gradient(135deg,#0b1721,#101d22 60%,#10152b)!important}
+html body #empresas.xc-view-active{background:radial-gradient(ellipse at 100% 0,rgba(141,98,255,.28),transparent 42%),linear-gradient(135deg,#11142b,#0b1d29)!important}
+html body #contacto.xc-view-active{background:radial-gradient(ellipse at 0 0,rgba(57,255,136,.22),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(255,104,190,.16),transparent 45%),linear-gradient(135deg,#0b1b16,#17152a)!important}
+html body #servicios .card,html body #herramientas .tool,html body #empresas .xc-auto-card{border-radius:20px!important;transition:transform .3s,box-shadow .3s!important}
+html body #servicios .card:hover,html body #herramientas .tool:hover,html body #empresas .xc-auto-card:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:no-preference){html body #inicio-herramientas .xc-home-feature{animation:xcCardArrive .7s both}html body #inicio-herramientas .xc-home-feature:nth-child(2){animation-delay:.08s}html body #inicio-herramientas .xc-home-feature:nth-child(3){animation-delay:.16s}html body #inicio-herramientas .xc-home-feature:nth-child(4){animation-delay:.24s}html body #inicio-herramientas .xc-home-feature:nth-child(5){animation-delay:.32s}html body #inicio-herramientas .xc-home-feature:nth-child(6){animation-delay:.4s}@keyframes xcCardArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:760px){html body #inicio-herramientas{padding:64px 0!important}html body header#inicio.xc-hero-v4{min-height:0!important}html body header#inicio.xc-hero-v4 .xc-v4-card{transform:none}}
+@media(prefers-reduced-motion:reduce){html body header#inicio.xc-hero-v4 *,html body #inicio-herramientas *{animation:none!important;transition:none!important}}
+</style>
 </body></html>';win.document.open();win.document.write(html);win.document.close();};
 </script>
 
